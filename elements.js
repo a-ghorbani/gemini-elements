@@ -748,7 +748,9 @@ const elements=[
    18,
    13,
    2
-  ]
+  ],
+  "decay": "EC",
+  "halfLife": "4.21 million years"
  },
  {
   "n": 44,
@@ -1095,7 +1097,9 @@ const elements=[
    23,
    8,
    2
-  ]
+  ],
+  "decay": "EC",
+  "halfLife": "17.7 years"
  },
  {
   "n": 62,
@@ -1535,7 +1539,9 @@ const elements=[
    18,
    5
   ],
-  "isotope": 209
+  "isotope": 209,
+  "decay": "A",
+  "halfLife": "2.01 × 10¹⁹ years"
  },
  {
   "n": 84,
@@ -1554,7 +1560,9 @@ const elements=[
    32,
    18,
    6
-  ]
+  ],
+  "decay": "A",
+  "halfLife": "124 years"
  },
  {
   "n": 85,
@@ -1573,7 +1581,9 @@ const elements=[
    32,
    18,
    7
-  ]
+  ],
+  "decay": "EC+B+",
+  "halfLife": "8.1 hours"
  },
  {
   "n": 86,
@@ -1592,7 +1602,9 @@ const elements=[
    32,
    18,
    8
-  ]
+  ],
+  "decay": "A",
+  "halfLife": "3.8235 days"
  },
  {
   "n": 87,
@@ -1612,7 +1624,9 @@ const elements=[
    18,
    8,
    1
-  ]
+  ],
+  "decay": "B-",
+  "halfLife": "22 min"
  },
  {
   "n": 88,
@@ -1632,7 +1646,9 @@ const elements=[
    18,
    8,
    2
-  ]
+  ],
+  "decay": "A",
+  "halfLife": "1,600 years"
  },
  {
   "n": 89,
@@ -1652,7 +1668,9 @@ const elements=[
    18,
    9,
    2
-  ]
+  ],
+  "decay": "B-",
+  "halfLife": "21.772 years"
  },
  {
   "n": 90,
@@ -1673,7 +1691,9 @@ const elements=[
    10,
    2
   ],
-  "isotope": 232
+  "isotope": 232,
+  "decay": "A",
+  "halfLife": "14 billion years"
  },
  {
   "n": 91,
@@ -1694,7 +1714,9 @@ const elements=[
    9,
    2
   ],
-  "isotope": 231
+  "isotope": 231,
+  "decay": "A",
+  "halfLife": "32,570 years"
  },
  {
   "n": 92,
@@ -1715,7 +1737,9 @@ const elements=[
    9,
    2
   ],
-  "isotope": 238
+  "isotope": 238,
+  "decay": "A",
+  "halfLife": "4.468 billion years"
  },
  {
   "n": 93,
@@ -1735,7 +1759,9 @@ const elements=[
    22,
    9,
    2
-  ]
+  ],
+  "decay": "A",
+  "halfLife": "2.144 million years"
  },
  {
   "n": 94,
@@ -1755,7 +1781,9 @@ const elements=[
    24,
    8,
    2
-  ]
+  ],
+  "decay": "A",
+  "halfLife": "81.3 million years"
  },
  {
   "n": 95,
@@ -1775,7 +1803,9 @@ const elements=[
    25,
    8,
    2
-  ]
+  ],
+  "decay": "A",
+  "halfLife": "7,364 years"
  },
  {
   "n": 96,
@@ -1795,7 +1825,9 @@ const elements=[
    25,
    9,
    2
-  ]
+  ],
+  "decay": "A",
+  "halfLife": "15.6 million years"
  },
  {
   "n": 97,
@@ -1815,7 +1847,9 @@ const elements=[
    27,
    8,
    2
-  ]
+  ],
+  "decay": "A",
+  "halfLife": "1,380 years"
  },
  {
   "n": 98,
@@ -1835,7 +1869,9 @@ const elements=[
    28,
    8,
    2
-  ]
+  ],
+  "decay": "A",
+  "halfLife": "898 years"
  },
  {
   "n": 99,
@@ -1855,7 +1891,9 @@ const elements=[
    29,
    8,
    2
-  ]
+  ],
+  "decay": "A",
+  "halfLife": "471.7 days"
  },
  {
   "n": 100,
@@ -1875,7 +1913,9 @@ const elements=[
    30,
    8,
    2
-  ]
+  ],
+  "decay": "A",
+  "halfLife": "100.5 days"
  },
  {
   "n": 101,
@@ -1895,7 +1935,9 @@ const elements=[
    31,
    8,
    2
-  ]
+  ],
+  "decay": "A",
+  "halfLife": "51.5 days"
  },
  {
   "n": 102,
@@ -1915,7 +1957,9 @@ const elements=[
    32,
    8,
    2
-  ]
+  ],
+  "decay": "A",
+  "halfLife": "58 min"
  },
  {
   "n": 103,
@@ -1935,7 +1979,9 @@ const elements=[
    32,
    8,
    3
-  ]
+  ],
+  "decay": "SF",
+  "halfLife": "11 hours"
  },
  {
   "n": 104,
@@ -1955,7 +2001,9 @@ const elements=[
    32,
    10,
    2
-  ]
+  ],
+  "decay": "SF",
+  "halfLife": "1.3 hours"
  },
  {
   "n": 105,
@@ -1975,7 +2023,9 @@ const elements=[
    32,
    11,
    2
-  ]
+  ],
+  "decay": "SF",
+  "halfLife": "28 hours"
  },
  {
   "n": 106,
@@ -1995,7 +2045,9 @@ const elements=[
    32,
    12,
    2
-  ]
+  ],
+  "decay": "A",
+  "halfLife": "130 s"
  },
  {
   "n": 107,
@@ -2015,7 +2067,9 @@ const elements=[
    32,
    13,
    2
-  ]
+  ],
+  "decay": "A",
+  "halfLife": "1 min"
  },
  {
   "n": 108,
@@ -2035,7 +2089,9 @@ const elements=[
    32,
    14,
    2
-  ]
+  ],
+  "decay": "A",
+  "halfLife": "13 s"
  },
  {
   "n": 109,
@@ -2055,7 +2111,9 @@ const elements=[
    32,
    15,
    2
-  ]
+  ],
+  "decay": "A",
+  "halfLife": "4.5 s"
  },
  {
   "n": 110,
@@ -2075,7 +2133,9 @@ const elements=[
    32,
    16,
    2
-  ]
+  ],
+  "decay": "SF",
+  "halfLife": "12 s"
  },
  {
   "n": 111,
@@ -2095,7 +2155,9 @@ const elements=[
    32,
    17,
    2
-  ]
+  ],
+  "decay": "A",
+  "halfLife": "100 s"
  },
  {
   "n": 112,
@@ -2115,7 +2177,9 @@ const elements=[
    32,
    18,
    2
-  ]
+  ],
+  "decay": "A",
+  "halfLife": "33 s"
  },
  {
   "n": 113,
@@ -2135,7 +2199,9 @@ const elements=[
    32,
    18,
    3
-  ]
+  ],
+  "decay": "A",
+  "halfLife": "9.5 s"
  },
  {
   "n": 114,
@@ -2155,7 +2221,9 @@ const elements=[
    32,
    18,
    4
-  ]
+  ],
+  "decay": "A",
+  "halfLife": "2.4 s"
  },
  {
   "n": 115,
@@ -2175,7 +2243,9 @@ const elements=[
    32,
    18,
    5
-  ]
+  ],
+  "decay": "A",
+  "halfLife": "0.65 s"
  },
  {
   "n": 116,
@@ -2195,7 +2265,9 @@ const elements=[
    32,
    18,
    6
-  ]
+  ],
+  "decay": "A",
+  "halfLife": "95 ms"
  },
  {
   "n": 117,
@@ -2215,7 +2287,9 @@ const elements=[
    32,
    18,
    7
-  ]
+  ],
+  "decay": "A",
+  "halfLife": "51 ms"
  },
  {
   "n": 118,
@@ -2235,6 +2309,8 @@ const elements=[
    32,
    18,
    8
-  ]
+  ],
+  "decay": "A",
+  "halfLife": "0.58 ms"
  }
 ];

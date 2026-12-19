@@ -35,6 +35,7 @@ const atomRenderer=(()=>{
  function start(canvas,m){
    const c=canvas.getContext("2d");
    const {particles,radius}=cluster(m);
+   const badge=canvas.parentElement.querySelector(".unstable");
    const shells=m.shells.map((count,i)=>({
      count, radius:m.shells.length===1?101:62+42*i/(m.shells.length-1),
      speed:(i%2?-1:1)*1.58/(1+.24*i),angle:i*2.08-.36
@@ -99,6 +100,26 @@ const atomRenderer=(()=>{
          c.restore();
        }
      }
+     // All isotope previews use the same illustrative clock, independent of half-life.
+     const cycle=(time+.36)/2.85;
+     const event=Math.floor(cycle),phase=cycle-event;
+     const pulse=(.5+.5*Math.cos(tau*(phase-.09)))**5;
+     if(m.decay){
+       badge.style.setProperty("--pulse",pulse.toFixed(3));
+       bloom(0,0,85+23*pulse,"rgba(255,131,18,"+(.36+.43*pulse)+")");
+       c.save();
+       c.globalCompositeOperation="lighter";
+       for(let i=0;i<2;i++){
+         const t=phase*1.65-i*.17;
+         if(t<0||t>=1)continue;
+         const radius=32+79*(1-(1-t)**1.55);
+         c.globalAlpha=(1-t)**1.3*(i?.54:1);
+         c.beginPath();c.arc(0,0,radius,0,tau);
+         c.strokeStyle="#ff971625";c.lineWidth=7;c.stroke();
+         c.strokeStyle="#ffbc5bb0";c.lineWidth=1.35;c.stroke();
+       }
+       c.restore();
+     }
      orbits(false);
      const yaw=time*.32+.55,pitch=.42+.22*Math.sin(time*.43);
      const cos=Math.cos(yaw),sin=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
@@ -114,6 +135,37 @@ const atomRenderer=(()=>{
      }
      c.globalAlpha=1;
      orbits(true);
+     if(m.decay){
+       c.save();
+       c.globalCompositeOperation="lighter";
+       bloom(0,0,48,"rgba(255,146,26,"+(.12+.26*pulse)+")");
+       // Show a single representative event, then return to the parent isotope.
+       const t=phase/.34;
+       if(t<1){
+         const capture=m.decay==="EC"||m.decay==="EC+B+";
+         const split=m.decay==="SF";
+         const alpha=m.decay==="A";
+         c.rotate(m.n*1.37+event*2.39996);
+         c.globalAlpha=Math.min(1,t*8,(1-t)*5);
+         for(let j=0;j<(split?2:1);j++){
+           c.save();
+           if(j)c.rotate(Math.PI);
+           const x=capture?68-54*t:24+89*t;
+           const tail=x+(capture?1:-1)*Math.min(38,t*92);
+           const streak=c.createLinearGradient(tail,0,x,0);
+           streak.addColorStop(0,"#ff800000");streak.addColorStop(.8,"#ffa329b0");streak.addColorStop(1,"#fff8ca");
+           c.fillStyle=streak;
+           const width=split?4:alpha?2.6:1.35;
+           c.beginPath();c.moveTo(tail,0);c.lineTo(x,-width);c.lineTo(x,width);c.fill();
+           bloom(x,0,15,"#ff9912eb");
+           if(alpha){
+             for(const dx of [-1.9,1.9])for(const dy of [-1.9,1.9])circle(x+dx,dy,1.7,"#ffefab");
+           }else circle(x,0,split?4.7:2.3,"#fff9ce");
+           c.restore();
+         }
+       }
+       c.restore();
+     }
    }
    function tick(now){
      if(last)time+=Math.min(64,now-last)/1000;

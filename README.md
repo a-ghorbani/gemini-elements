@@ -31,6 +31,8 @@ The 12 benchmarks include five from [Artificial Analysis](https://artificialanal
 
 The canvas renderer in `atom.js` shows one example isotope of each element. Each nucleus contains the indicated number of protons and neutrons. Rings illustrate electron counts per shell. Motion and distances are schematic. Stability describes the selected isotope, independent of the average atomic mass. For example, carbon-12 is stable even though carbon-14 is radioactive.
 
+Radioactive examples show an amber pulse, an approximate half-life and a primary decay mode from [IAEA LiveChart](https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html). The animation repeats at a fixed speed and resets to the parent isotope. Inward motion illustrates electron capture, including for the combined electron capture and positron emission branch. Emission trails and waves are visual cues, not physical simulations.
+
 References include [isotopic abundances](https://ciaaw.org/isotopic-abundances.htm), [radioactive elements](https://www.ciaaw.org/radioactive-elements.htm) and [electron configurations](https://en.wikipedia.org/wiki/Electron_configurations_of_the_elements_(data_page)). Some configurations for heavy elements are theoretical.
 
 ## Credits
