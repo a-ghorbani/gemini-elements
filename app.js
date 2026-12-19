@@ -92,7 +92,7 @@ const historical='† Argon was deprecated on 15 December 2026. Its original sco
 const partners='* Titanium is a specialized security model. Google announced it on 16 December 2026 for approved Fairwind Beacon partners. Its rates are partner prices.';
 const aaNote="Artificial Analysis used xhigh reasoning for Hydrogen, Helium and Neon, and high for Carbon and Argon. Argon’s index score used an older version. Titanium has no reported results for these five benchmarks.";
 function showDialog(content,shade,wide=false){
-  stopOrbit();
+  stopOrbit();setHover(null);
   dialog.classList.toggle("wide",wide);
   el("copy").innerHTML=content;
   dialog.style.setProperty("--rgb",shade.join(" "));
@@ -110,6 +110,12 @@ function assessment(){
   const b=catalog[benchmark];
   return '<h3>'+b.name+' · '+b.note+'</h3><p>'+b.description+'</p>'+sources(benchmark);
 }
+function chemistry(m){
+  const mass=m.mass?"Atomic mass "+m.mass+" u":"Isotope "+m.s+"-"+m.isotope;
+  const state=m.state==="Unknown"?"State uncertain":m.state+" at 20 °C";
+  return '<div class="chemistry"><strong>'+m.s+' · '+m.name+'</strong><span>Atomic number '+m.n+'</span>'+
+    '<div>'+m.category+' · '+state+'</div><div>'+mass+'</div><div class="fact">'+m.fact+'</div></div>';
+}
 function showModel(m){
   const result=(key,name,val)=>'<div class="result '+((metric==="score"?benchmark:metric)===key?'selected':'')+'"><span>'+name+'</span><strong>'+val+'</strong></div>';
   const mainScore=result(benchmark,benchmarkName(),filledName(m,benchmark));
@@ -118,12 +124,14 @@ function showModel(m){
   const credit=aaTests.some(k=>Number.isFinite(m[k]))?'<p class="note">'+link(aaHome+"models/"+m.id,"Artificial Analysis")+' · '+([1,2,10].includes(m.n)?"xhigh":"high")+' reasoning · 19 Dec 2026</p>':"";
   showDialog('<div class="modalHead">'+symbol(m)+'<div><h2 id="modalTitle">Gemini '+m.name+'</h2><small>'+(m.limited?"Fairwind Beacon":m.id)+' &nbsp;·&nbsp; Atomic number '+m.n+'</small></div></div>'+
   '<div class="results">'+mainScore+result("input","Input per 1M tokens",money(m.input))+result("output","Output per 1M tokens",money(m.output))+'</div>'+
+  chemistry(m)+
   (m.old?'<p class="legacy">'+historical+'</p>':m.limited?'<p class="restricted">'+partners+'</p>':'')+
   (m[benchmark]==null?'<p class="note">No comparable '+benchmarkName()+' result was available for '+m.name+'.</p>':"")+
   '<p class="note">USD per million tokens on 19 December 2026. '+priceLink+'</p>'+
   assessment()+'<h3>Other reported scores</h3><div class="results other">'+table+'</div>'+credit,m.color);
 }
 el("info").onclick=()=>showDialog('<h2 id="modalTitle">Data &amp; sources</h2><p>Each model sits on its namesake element. Select a benchmark to change the height of the columns. Missing scores appear as dashes and outlined tiles.</p>'+
+'<h3>Element facts</h3><p>Hover over or tap a tile to explore its chemistry. Masses use '+link("https://ciaaw.org/abridged-atomic-weights.htm","CIAAW atomic weights")+'. Elements without a standard weight show one isotope. States refer to 20 °C at atmospheric pressure. Explore the '+link("https://periodic-table.rsc.org/","Royal Society of Chemistry periodic table")+' for more.</p>'+
 assessment()+
 '<h3>Comparing results</h3><p>SEC-bench Pro, CWE-bench v2 and Gray Swan IPI 2.0 cover all six models. Higher scores are better except for Gray Swan, where a lower attack success rate is better.</p>'+
 '<p class="note">'+aaNote+' Other providers may use different settings. The chart keeps each provider’s results separate.</p>'+
@@ -601,6 +609,7 @@ function animate(now){
  if(more)askFrame();
 }
 function resize(){
+ setHover(null);
  const box=canvas.getBoundingClientRect();W=box.width;H=box.height;
  dpr=Math.min(window.devicePixelRatio||1,2.25);
  canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);
@@ -642,6 +651,27 @@ function zoom(f){
  goal.zoom=clamp(goal.zoom*f,.38,5.75);askFrame();
 }
 let tipW=0,tipH=0;
+function showTip(m,p,touch=false){
+ setHover(m);
+ if(!m)return;
+ const tip=el("tooltip");
+ if(tip.hidden){
+   tip.innerHTML=m.n?chemistry(m):m.name+" · "+m.s;
+   if(m.id){
+     tip.innerHTML+='<div class="modelSummary" style="color:'+color(m)+'">Gemini '+m.name+suffix(m)+
+       ' · '+benchmarkName()+' '+filledName(m,benchmark)+'</div>';
+   }
+   tip.hidden=false;
+   tipW=tip.offsetWidth;tipH=tip.offsetHeight;
+ }
+ const gap=touch?28:15;
+ const x=touch?p.x-tipW/2:p.x+gap+tipW<W-6?p.x+gap:p.x-gap-tipW;
+ const y=p.y-tipH-gap>=6?p.y-tipH-gap:p.y+gap;
+ tip.style.transform="translate("+clamp(x,6,W-tipW-6)+"px,"+clamp(y,6,H-tipH-6)+"px)";
+}
+document.addEventListener("pointerdown",e=>{
+ if(e.target!==canvas)setHover(null);
+});
 const pointers=new Map();
 const local=e=>{const r=canvas.getBoundingClientRect();return xy(e.clientX-r.left,e.clientY-r.top)};
 function trackStart(p,pan,used){
@@ -661,16 +691,7 @@ canvas.addEventListener("pointermove",e=>{
  const p=local(e);
  if(!drag){
    if(e.pointerType!=="mouse"||spin)return;
-   const m=hit(p);setHover(m);
-   const tip=el("tooltip");
-   if(m&&!m.id){
-     if(tip.hidden){
-       tip.hidden=false;
-       tip.innerHTML=m.name+(m.n?'<small>'+m.n+'</small>':'');
-     tipW=tip.offsetWidth;tipH=tip.offsetHeight;
-     }
-     tip.style.transform="translate("+clamp(p.x+14,6,W-tipW-8)+"px,"+clamp(p.y-48,5,H-tipH-9)+"px)";
-   }
+   showTip(hit(p),p);
    return;
  }
  if(!pointers.has(e.pointerId))return;
@@ -698,15 +719,11 @@ function pointerEnd(e){
  if(wasClick&&e.type==="pointerup"){
    const m=hit(local(e));
    if(m?.id)showModel(m);
-   else if(m&&e.pointerType!=="mouse"){
-     const p=local(e);setHover(m);
-     const tip=el("tooltip");tip.textContent=m.name+(m.n?" · "+m.n:"");tip.hidden=false;
-     tip.style.transform="translate("+clamp(p.x-tip.offsetWidth/2,4,W-tip.offsetWidth-4)+"px,"+Math.max(2,p.y-52)+"px)";
-   }
+   else if(m&&e.pointerType!=="mouse")showTip(m,local(e),true);
  }
 }
 ["pointerup","pointercancel","lostpointercapture"].forEach(event=>canvas.addEventListener(event,pointerEnd));
-canvas.addEventListener("pointerleave",()=>{if(!drag)setHover(null)});
+canvas.addEventListener("pointerleave",e=>{if(!drag&&e.pointerType==="mouse")setHover(null)});
 canvas.addEventListener("contextmenu",e=>e.preventDefault());
 canvas.addEventListener("wheel",e=>{
  e.preventDefault();setHover(null);
@@ -741,7 +758,7 @@ document.addEventListener("keydown",e=>{
    case "Escape":stopOrbit();setHover(null);break;
    default:return;
  }
- e.preventDefault();askFrame();
+ e.preventDefault();setHover(null);askFrame();
 });
 function fullState(){
  const active=!!document.fullscreenElement;

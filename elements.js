@@ -5,825 +5,1297 @@ const elements=[
   "name": "Hydrogen",
   "s": "H",
   "x": -8.5,
-  "z": -4.25
+  "z": -4.25,
+  "mass": "1.0080",
+  "category": "Nonmetal",
+  "state": "Gas",
+  "fact": "Stars fuse hydrogen into helium."
  },
  {
   "n": 2,
   "name": "Helium",
   "s": "He",
   "x": 8.5,
-  "z": -4.25
+  "z": -4.25,
+  "mass": "4.0026",
+  "category": "Noble gas",
+  "state": "Gas",
+  "fact": "Astronomers detected helium in sunlight before finding it on Earth."
  },
  {
   "n": 3,
   "name": "Lithium",
   "s": "Li",
   "x": -8.5,
-  "z": -3.25
+  "z": -3.25,
+  "mass": "6.94",
+  "category": "Alkali metal",
+  "state": "Solid",
+  "fact": "Lithium is the lightest metal."
  },
  {
   "n": 4,
   "name": "Beryllium",
   "s": "Be",
   "x": -7.5,
-  "z": -3.25
+  "z": -3.25,
+  "mass": "9.0122",
+  "category": "Alkaline earth metal",
+  "state": "Solid",
+  "fact": "Thin beryllium windows let X-rays pass through."
  },
  {
   "n": 5,
   "name": "Boron",
   "s": "B",
   "x": 3.5,
-  "z": -3.25
+  "z": -3.25,
+  "mass": "10.81",
+  "category": "Metalloid",
+  "state": "Solid",
+  "fact": "Boron helps heat-resistant glass withstand sudden temperature changes."
  },
  {
   "n": 6,
   "name": "Carbon",
   "s": "C",
   "x": 4.5,
-  "z": -3.25
+  "z": -3.25,
+  "mass": "12.011",
+  "category": "Nonmetal",
+  "state": "Solid",
+  "fact": "Diamond and graphite are both pure carbon arranged differently."
  },
  {
   "n": 7,
   "name": "Nitrogen",
   "s": "N",
   "x": 5.5,
-  "z": -3.25
+  "z": -3.25,
+  "mass": "14.007",
+  "category": "Nonmetal",
+  "state": "Gas",
+  "fact": "Nitrogen makes up about 78% of dry air."
  },
  {
   "n": 8,
   "name": "Oxygen",
   "s": "O",
   "x": 6.5,
-  "z": -3.25
+  "z": -3.25,
+  "mass": "15.999",
+  "category": "Nonmetal",
+  "state": "Gas",
+  "fact": "Oxygen gives many auroras their green glow."
  },
  {
   "n": 9,
   "name": "Fluorine",
   "s": "F",
   "x": 7.5,
-  "z": -3.25
+  "z": -3.25,
+  "mass": "18.998",
+  "category": "Halogen",
+  "state": "Gas",
+  "fact": "Fluorine attracts bonding electrons more strongly than any other element."
  },
  {
   "n": 10,
   "name": "Neon",
   "s": "Ne",
   "x": 8.5,
-  "z": -3.25
+  "z": -3.25,
+  "mass": "20.180",
+  "category": "Noble gas",
+  "state": "Gas",
+  "fact": "Pure neon glows red-orange in a discharge tube."
  },
  {
   "n": 11,
   "name": "Sodium",
   "s": "Na",
   "x": -8.5,
-  "z": -2.25
+  "z": -2.25,
+  "mass": "22.990",
+  "category": "Alkali metal",
+  "state": "Solid",
+  "fact": "Sodium gives street lamps their distinctive yellow glow."
  },
  {
   "n": 12,
   "name": "Magnesium",
   "s": "Mg",
   "x": -7.5,
-  "z": -2.25
+  "z": -2.25,
+  "mass": "24.305",
+  "category": "Alkaline earth metal",
+  "state": "Solid",
+  "fact": "Magnesium burns with a brilliant white light."
  },
  {
   "n": 13,
   "name": "Aluminium",
   "s": "Al",
   "x": 3.5,
-  "z": -2.25
+  "z": -2.25,
+  "mass": "26.982",
+  "category": "Post-transition metal",
+  "state": "Solid",
+  "fact": "A thin oxide layer protects aluminium from further corrosion."
  },
  {
   "n": 14,
   "name": "Silicon",
   "s": "Si",
   "x": 4.5,
-  "z": -2.25
+  "z": -2.25,
+  "mass": "28.085",
+  "category": "Metalloid",
+  "state": "Solid",
+  "fact": "Silicon is the main semiconductor in most solar cells."
  },
  {
   "n": 15,
   "name": "Phosphorus",
   "s": "P",
   "x": 5.5,
-  "z": -2.25
+  "z": -2.25,
+  "mass": "30.974",
+  "category": "Nonmetal",
+  "state": "Solid",
+  "fact": "Phosphorus links the sugar molecules along each strand of DNA."
  },
  {
   "n": 16,
   "name": "Sulfur",
   "s": "S",
   "x": 6.5,
-  "z": -2.25
+  "z": -2.25,
+  "mass": "32.06",
+  "category": "Nonmetal",
+  "state": "Solid",
+  "fact": "Common yellow sulfur crystals contain rings of eight atoms."
  },
  {
   "n": 17,
   "name": "Chlorine",
   "s": "Cl",
   "x": 7.5,
-  "z": -2.25
+  "z": -2.25,
+  "mass": "35.45",
+  "category": "Halogen",
+  "state": "Gas",
+  "fact": "Chlorine gives table salt its chloride ions."
  },
  {
   "n": 18,
   "name": "Argon",
   "s": "Ar",
   "x": 8.5,
-  "z": -2.25
+  "z": -2.25,
+  "mass": "39.95",
+  "category": "Noble gas",
+  "state": "Gas",
+  "fact": "Argon shields hot metal from air during welding."
  },
  {
   "n": 19,
   "name": "Potassium",
   "s": "K",
   "x": -8.5,
-  "z": -1.25
+  "z": -1.25,
+  "mass": "39.098",
+  "category": "Alkali metal",
+  "state": "Solid",
+  "fact": "The symbol K comes from the Latin name kalium."
  },
  {
   "n": 20,
   "name": "Calcium",
   "s": "Ca",
   "x": -7.5,
-  "z": -1.25
+  "z": -1.25,
+  "mass": "40.078",
+  "category": "Alkaline earth metal",
+  "state": "Solid",
+  "fact": "Calcium phosphate gives teeth much of their hardness."
  },
  {
   "n": 21,
   "name": "Scandium",
   "s": "Sc",
   "x": -6.5,
-  "z": -1.25
+  "z": -1.25,
+  "mass": "44.956",
+  "category": "Transition metal",
+  "state": "Solid",
+  "fact": "Scandium can strengthen lightweight aluminium bicycle frames."
  },
  {
   "n": 22,
   "name": "Titanium",
   "s": "Ti",
   "x": -5.5,
-  "z": -1.25
+  "z": -1.25,
+  "mass": "47.867",
+  "category": "Transition metal",
+  "state": "Solid",
+  "fact": "Titanium dioxide makes white paint opaque."
  },
  {
   "n": 23,
   "name": "Vanadium",
   "s": "V",
   "x": -4.5,
-  "z": -1.25
+  "z": -1.25,
+  "mass": "50.942",
+  "category": "Transition metal",
+  "state": "Solid",
+  "fact": "Vanadium compounds can change colour as their oxidation state changes."
  },
  {
   "n": 24,
   "name": "Chromium",
   "s": "Cr",
   "x": -3.5,
-  "z": -1.25
+  "z": -1.25,
+  "mass": "51.996",
+  "category": "Transition metal",
+  "state": "Solid",
+  "fact": "Chromium gives rubies their red colour."
  },
  {
   "n": 25,
   "name": "Manganese",
   "s": "Mn",
   "x": -2.5,
-  "z": -1.25
+  "z": -1.25,
+  "mass": "54.938",
+  "category": "Transition metal",
+  "state": "Solid",
+  "fact": "Manganese helps plants split water during photosynthesis."
  },
  {
   "n": 26,
   "name": "Iron",
   "s": "Fe",
   "x": -1.5,
-  "z": -1.25
+  "z": -1.25,
+  "mass": "55.845",
+  "category": "Transition metal",
+  "state": "Solid",
+  "fact": "Iron in haemoglobin binds oxygen in red blood cells."
  },
  {
   "n": 27,
   "name": "Cobalt",
   "s": "Co",
   "x": -0.5,
-  "z": -1.25
+  "z": -1.25,
+  "mass": "58.933",
+  "category": "Transition metal",
+  "state": "Solid",
+  "fact": "Cobalt sits at the centre of vitamin B12."
  },
  {
   "n": 28,
   "name": "Nickel",
   "s": "Ni",
   "x": 0.5,
-  "z": -1.25
+  "z": -1.25,
+  "mass": "58.693",
+  "category": "Transition metal",
+  "state": "Solid",
+  "fact": "Much of Earth’s core is an alloy of iron and nickel."
  },
  {
   "n": 29,
   "name": "Copper",
   "s": "Cu",
   "x": 1.5,
-  "z": -1.25
+  "z": -1.25,
+  "mass": "63.546",
+  "category": "Transition metal",
+  "state": "Solid",
+  "fact": "Copper gives the Statue of Liberty its green patina as it weathers."
  },
  {
   "n": 30,
   "name": "Zinc",
   "s": "Zn",
   "x": 2.5,
-  "z": -1.25
+  "z": -1.25,
+  "mass": "65.38",
+  "category": "Transition metal",
+  "state": "Solid",
+  "fact": "Zinc coatings protect steel even when scratched."
  },
  {
   "n": 31,
   "name": "Gallium",
   "s": "Ga",
   "x": 3.5,
-  "z": -1.25
+  "z": -1.25,
+  "mass": "69.723",
+  "category": "Post-transition metal",
+  "state": "Solid",
+  "fact": "Gallium melts just below 30 °C."
  },
  {
   "n": 32,
   "name": "Germanium",
   "s": "Ge",
   "x": 4.5,
-  "z": -1.25
+  "z": -1.25,
+  "mass": "72.630",
+  "category": "Metalloid",
+  "state": "Solid",
+  "fact": "Germanium was used in the first working transistor."
  },
  {
   "n": 33,
   "name": "Arsenic",
   "s": "As",
   "x": 5.5,
-  "z": -1.25
+  "z": -1.25,
+  "mass": "74.922",
+  "category": "Metalloid",
+  "state": "Solid",
+  "fact": "Gallium arsenide can turn electricity into infrared light."
  },
  {
   "n": 34,
   "name": "Selenium",
   "s": "Se",
   "x": 6.5,
-  "z": -1.25
+  "z": -1.25,
+  "mass": "78.971",
+  "category": "Nonmetal",
+  "state": "Solid",
+  "fact": "Selenium conducts electricity better in bright light."
  },
  {
   "n": 35,
   "name": "Bromine",
   "s": "Br",
   "x": 7.5,
-  "z": -1.25
+  "z": -1.25,
+  "mass": "79.904",
+  "category": "Halogen",
+  "state": "Liquid",
+  "fact": "Bromine is the only nonmetal that is liquid at 20 °C."
  },
  {
   "n": 36,
   "name": "Krypton",
   "s": "Kr",
   "x": 8.5,
-  "z": -1.25
+  "z": -1.25,
+  "mass": "83.798",
+  "category": "Noble gas",
+  "state": "Gas",
+  "fact": "Krypton-86 once defined the length of a metre."
  },
  {
   "n": 37,
   "name": "Rubidium",
   "s": "Rb",
   "x": -8.5,
-  "z": -0.25
+  "z": -0.25,
+  "mass": "85.468",
+  "category": "Alkali metal",
+  "state": "Solid",
+  "fact": "Rubidium vapour helps keep time in some atomic clocks."
  },
  {
   "n": 38,
   "name": "Strontium",
   "s": "Sr",
   "x": -7.5,
-  "z": -0.25
+  "z": -0.25,
+  "mass": "87.62",
+  "category": "Alkaline earth metal",
+  "state": "Solid",
+  "fact": "Strontium salts give fireworks a vivid red colour."
  },
  {
   "n": 39,
   "name": "Yttrium",
   "s": "Y",
   "x": -6.5,
-  "z": -0.25
+  "z": -0.25,
+  "mass": "88.906",
+  "category": "Transition metal",
+  "state": "Solid",
+  "fact": "Yttrium helps stabilise the ceramic used in some dental crowns."
  },
  {
   "n": 40,
   "name": "Zirconium",
   "s": "Zr",
   "x": -5.5,
-  "z": -0.25
+  "z": -0.25,
+  "mass": "91.222",
+  "category": "Transition metal",
+  "state": "Solid",
+  "fact": "Cubic zirconia is a crystalline form of zirconium dioxide."
  },
  {
   "n": 41,
   "name": "Niobium",
   "s": "Nb",
   "x": -4.5,
-  "z": -0.25
+  "z": -0.25,
+  "mass": "92.906",
+  "category": "Transition metal",
+  "state": "Solid",
+  "fact": "Niobium alloys make superconducting magnets for MRI scanners."
  },
  {
   "n": 42,
   "name": "Molybdenum",
   "s": "Mo",
   "x": -3.5,
-  "z": -0.25
+  "z": -0.25,
+  "mass": "95.95",
+  "category": "Transition metal",
+  "state": "Solid",
+  "fact": "Some bacteria use molybdenum to convert nitrogen gas into ammonia."
  },
  {
   "n": 43,
   "name": "Technetium",
   "s": "Tc",
   "x": -2.5,
-  "z": -0.25
+  "z": -0.25,
+  "isotope": 97,
+  "category": "Transition metal",
+  "state": "Solid",
+  "fact": "Technetium was the first element discovered through artificial production."
  },
  {
   "n": 44,
   "name": "Ruthenium",
   "s": "Ru",
   "x": -1.5,
-  "z": -0.25
+  "z": -0.25,
+  "mass": "101.07",
+  "category": "Transition metal",
+  "state": "Solid",
+  "fact": "Ruthenium compounds can capture light in dye-sensitised solar cells."
  },
  {
   "n": 45,
   "name": "Rhodium",
   "s": "Rh",
   "x": -0.5,
-  "z": -0.25
+  "z": -0.25,
+  "mass": "102.91",
+  "category": "Transition metal",
+  "state": "Solid",
+  "fact": "Rhodium helps catalytic converters remove nitrogen oxides."
  },
  {
   "n": 46,
   "name": "Palladium",
   "s": "Pd",
   "x": 0.5,
-  "z": -0.25
+  "z": -0.25,
+  "mass": "106.42",
+  "category": "Transition metal",
+  "state": "Solid",
+  "fact": "Palladium can absorb hundreds of times its volume in hydrogen."
  },
  {
   "n": 47,
   "name": "Silver",
   "s": "Ag",
   "x": 1.5,
-  "z": -0.25
+  "z": -0.25,
+  "mass": "107.87",
+  "category": "Transition metal",
+  "state": "Solid",
+  "fact": "Silver conducts electricity better than any other pure metal."
  },
  {
   "n": 48,
   "name": "Cadmium",
   "s": "Cd",
   "x": 2.5,
-  "z": -0.25
+  "z": -0.25,
+  "mass": "112.41",
+  "category": "Transition metal",
+  "state": "Solid",
+  "fact": "Cadmium sulfide is a bright yellow pigment."
  },
  {
   "n": 49,
   "name": "Indium",
   "s": "In",
   "x": 3.5,
-  "z": -0.25
+  "z": -0.25,
+  "mass": "114.82",
+  "category": "Post-transition metal",
+  "state": "Solid",
+  "fact": "Indium tin oxide lets touchscreens conduct electricity while staying transparent."
  },
  {
   "n": 50,
   "name": "Tin",
   "s": "Sn",
   "x": 4.5,
-  "z": -0.25
+  "z": -0.25,
+  "mass": "118.71",
+  "category": "Post-transition metal",
+  "state": "Solid",
+  "fact": "Tin can change into a brittle grey form in the cold."
  },
  {
   "n": 51,
   "name": "Antimony",
   "s": "Sb",
   "x": 5.5,
-  "z": -0.25
+  "z": -0.25,
+  "mass": "121.76",
+  "category": "Metalloid",
+  "state": "Solid",
+  "fact": "The symbol Sb comes from stibium, an ancient name for antimony sulfide."
  },
  {
   "n": 52,
   "name": "Tellurium",
   "s": "Te",
   "x": 6.5,
-  "z": -0.25
+  "z": -0.25,
+  "mass": "127.60",
+  "category": "Metalloid",
+  "state": "Solid",
+  "fact": "Tellurium compounds can turn waste heat into electricity."
  },
  {
   "n": 53,
   "name": "Iodine",
   "s": "I",
   "x": 7.5,
-  "z": -0.25
+  "z": -0.25,
+  "mass": "126.90",
+  "category": "Halogen",
+  "state": "Solid",
+  "fact": "Iodine crystals give off a violet vapour."
  },
  {
   "n": 54,
   "name": "Xenon",
   "s": "Xe",
   "x": 8.5,
-  "z": -0.25
+  "z": -0.25,
+  "mass": "131.29",
+  "category": "Noble gas",
+  "state": "Gas",
+  "fact": "Xenon powers ion thrusters on spacecraft."
  },
  {
   "n": 55,
   "name": "Caesium",
   "s": "Cs",
   "x": -8.5,
-  "z": 0.75
+  "z": 0.75,
+  "mass": "132.91",
+  "category": "Alkali metal",
+  "state": "Solid",
+  "fact": "The second is defined by a transition in caesium-133."
  },
  {
   "n": 56,
   "name": "Barium",
   "s": "Ba",
   "x": -7.5,
-  "z": 0.75
+  "z": 0.75,
+  "mass": "137.33",
+  "category": "Alkaline earth metal",
+  "state": "Solid",
+  "fact": "Barium sulfate makes the digestive tract visible on X-rays."
  },
  {
   "n": 57,
   "name": "Lanthanum",
   "s": "La",
   "x": -6.5,
-  "z": 3.25
+  "z": 3.25,
+  "mass": "138.91",
+  "category": "Lanthanide",
+  "state": "Solid",
+  "fact": "Lanthanum oxide helps camera lenses bend light."
  },
  {
   "n": 58,
   "name": "Cerium",
   "s": "Ce",
   "x": -5.5,
-  "z": 3.25
+  "z": 3.25,
+  "mass": "140.12",
+  "category": "Lanthanide",
+  "state": "Solid",
+  "fact": "Cerium oxide polishes glass."
  },
  {
   "n": 59,
   "name": "Praseodymium",
   "s": "Pr",
   "x": -4.5,
-  "z": 3.25
+  "z": 3.25,
+  "mass": "140.91",
+  "category": "Lanthanide",
+  "state": "Solid",
+  "fact": "Praseodymium gives some glass a yellow-green tint."
  },
  {
   "n": 60,
   "name": "Neodymium",
   "s": "Nd",
   "x": -3.5,
-  "z": 3.25
+  "z": 3.25,
+  "mass": "144.24",
+  "category": "Lanthanide",
+  "state": "Solid",
+  "fact": "Neodymium magnets help tiny earbuds produce sound."
  },
  {
   "n": 61,
   "name": "Promethium",
   "s": "Pm",
   "x": -2.5,
-  "z": 3.25
+  "z": 3.25,
+  "isotope": 145,
+  "category": "Lanthanide",
+  "state": "Solid",
+  "fact": "Every isotope of promethium is radioactive."
  },
  {
   "n": 62,
   "name": "Samarium",
   "s": "Sm",
   "x": -1.5,
-  "z": 3.25
+  "z": 3.25,
+  "mass": "150.36",
+  "category": "Lanthanide",
+  "state": "Solid",
+  "fact": "Samarium-cobalt magnets retain their strength at high temperatures."
  },
  {
   "n": 63,
   "name": "Europium",
   "s": "Eu",
   "x": -0.5,
-  "z": 3.25
+  "z": 3.25,
+  "mass": "151.96",
+  "category": "Lanthanide",
+  "state": "Solid",
+  "fact": "Europium compounds make the red pixels glow in older colour TVs."
  },
  {
   "n": 64,
   "name": "Gadolinium",
   "s": "Gd",
   "x": 0.5,
-  "z": 3.25
+  "z": 3.25,
+  "mass": "157.25",
+  "category": "Lanthanide",
+  "state": "Solid",
+  "fact": "Gadolinium compounds enhance contrast in MRI scans."
  },
  {
   "n": 65,
   "name": "Terbium",
   "s": "Tb",
   "x": 1.5,
-  "z": 3.25
+  "z": 3.25,
+  "mass": "158.93",
+  "category": "Lanthanide",
+  "state": "Solid",
+  "fact": "Terbium compounds produce green light in fluorescent lamps."
  },
  {
   "n": 66,
   "name": "Dysprosium",
   "s": "Dy",
   "x": 2.5,
-  "z": 3.25
+  "z": 3.25,
+  "mass": "162.50",
+  "category": "Lanthanide",
+  "state": "Solid",
+  "fact": "Dysprosium helps permanent magnets resist heat."
  },
  {
   "n": 67,
   "name": "Holmium",
   "s": "Ho",
   "x": 3.5,
-  "z": 3.25
+  "z": 3.25,
+  "mass": "164.93",
+  "category": "Lanthanide",
+  "state": "Solid",
+  "fact": "Holmium lasers can break up kidney stones."
  },
  {
   "n": 68,
   "name": "Erbium",
   "s": "Er",
   "x": 4.5,
-  "z": 3.25
+  "z": 3.25,
+  "mass": "167.26",
+  "category": "Lanthanide",
+  "state": "Solid",
+  "fact": "Erbium amplifies light signals in undersea fibre-optic cables."
  },
  {
   "n": 69,
   "name": "Thulium",
   "s": "Tm",
   "x": 5.5,
-  "z": 3.25
+  "z": 3.25,
+  "mass": "168.93",
+  "category": "Lanthanide",
+  "state": "Solid",
+  "fact": "Thulium is named after Thule, an ancient name for the far north."
  },
  {
   "n": 70,
   "name": "Ytterbium",
   "s": "Yb",
   "x": 6.5,
-  "z": 3.25
+  "z": 3.25,
+  "mass": "173.05",
+  "category": "Lanthanide",
+  "state": "Solid",
+  "fact": "Ytterbium atoms serve as timekeepers in optical clocks."
  },
  {
   "n": 71,
   "name": "Lutetium",
   "s": "Lu",
   "x": 7.5,
-  "z": 3.25
+  "z": 3.25,
+  "mass": "174.97",
+  "category": "Lanthanide",
+  "state": "Solid",
+  "fact": "Lutetium crystals help PET scanners detect gamma rays."
  },
  {
   "n": 72,
   "name": "Hafnium",
   "s": "Hf",
   "x": -5.5,
-  "z": 0.75
+  "z": 0.75,
+  "mass": "178.49",
+  "category": "Transition metal",
+  "state": "Solid",
+  "fact": "Hafnium oxide insulates tiny transistors in computer chips."
  },
  {
   "n": 73,
   "name": "Tantalum",
   "s": "Ta",
   "x": -4.5,
-  "z": 0.75
+  "z": 0.75,
+  "mass": "180.95",
+  "category": "Transition metal",
+  "state": "Solid",
+  "fact": "Tantalum stores charge in compact capacitors."
  },
  {
   "n": 74,
   "name": "Tungsten",
   "s": "W",
   "x": -3.5,
-  "z": 0.75
+  "z": 0.75,
+  "mass": "183.84",
+  "category": "Transition metal",
+  "state": "Solid",
+  "fact": "Tungsten has the highest melting point of any pure metal."
  },
  {
   "n": 75,
   "name": "Rhenium",
   "s": "Re",
   "x": -2.5,
-  "z": 0.75
+  "z": 0.75,
+  "mass": "186.21",
+  "category": "Transition metal",
+  "state": "Solid",
+  "fact": "Rhenium helps jet turbine blades retain strength at high temperatures."
  },
  {
   "n": 76,
   "name": "Osmium",
   "s": "Os",
   "x": -1.5,
-  "z": 0.75
+  "z": 0.75,
+  "mass": "190.23",
+  "category": "Transition metal",
+  "state": "Solid",
+  "fact": "Osmium is one of the densest naturally occurring elements."
  },
  {
   "n": 77,
   "name": "Iridium",
   "s": "Ir",
   "x": -0.5,
-  "z": 0.75
+  "z": 0.75,
+  "mass": "192.22",
+  "category": "Transition metal",
+  "state": "Solid",
+  "fact": "A layer rich in iridium helped link the dinosaur extinction to an asteroid impact."
  },
  {
   "n": 78,
   "name": "Platinum",
   "s": "Pt",
   "x": 0.5,
-  "z": 0.75
+  "z": 0.75,
+  "mass": "195.08",
+  "category": "Transition metal",
+  "state": "Solid",
+  "fact": "Platinum speeds up reactions in hydrogen fuel cells."
  },
  {
   "n": 79,
   "name": "Gold",
   "s": "Au",
   "x": 1.5,
-  "z": 0.75
+  "z": 0.75,
+  "mass": "196.97",
+  "category": "Transition metal",
+  "state": "Solid",
+  "fact": "Gold can be beaten into leaf thin enough to transmit light."
  },
  {
   "n": 80,
   "name": "Mercury",
   "s": "Hg",
   "x": 2.5,
-  "z": 0.75
+  "z": 0.75,
+  "mass": "200.59",
+  "category": "Transition metal",
+  "state": "Liquid",
+  "fact": "Mercury is the only metal that is liquid at 20 °C."
  },
  {
   "n": 81,
   "name": "Thallium",
   "s": "Tl",
   "x": 3.5,
-  "z": 0.75
+  "z": 0.75,
+  "mass": "204.38",
+  "category": "Post-transition metal",
+  "state": "Solid",
+  "fact": "The name thallium comes from a bright green line in its spectrum."
  },
  {
   "n": 82,
   "name": "Lead",
   "s": "Pb",
   "x": 4.5,
-  "z": 0.75
+  "z": 0.75,
+  "mass": "207.2",
+  "category": "Post-transition metal",
+  "state": "Solid",
+  "fact": "Lead’s density makes it useful for shielding against X-rays."
  },
  {
   "n": 83,
   "name": "Bismuth",
   "s": "Bi",
   "x": 5.5,
-  "z": 0.75
+  "z": 0.75,
+  "mass": "208.98",
+  "category": "Post-transition metal",
+  "state": "Solid",
+  "fact": "Bismuth crystals can grow in rainbow-coloured stair steps."
  },
  {
   "n": 84,
   "name": "Polonium",
   "s": "Po",
   "x": 6.5,
-  "z": 0.75
+  "z": 0.75,
+  "isotope": 209,
+  "category": "Post-transition metal",
+  "state": "Solid",
+  "fact": "Marie Curie named polonium after her native Poland."
  },
  {
   "n": 85,
   "name": "Astatine",
   "s": "At",
   "x": 7.5,
-  "z": 0.75
+  "z": 0.75,
+  "isotope": 210,
+  "category": "Halogen",
+  "state": "Unknown",
+  "fact": "Its name comes from the Greek word for unstable."
  },
  {
   "n": 86,
   "name": "Radon",
   "s": "Rn",
   "x": 8.5,
-  "z": 0.75
+  "z": 0.75,
+  "isotope": 222,
+  "category": "Noble gas",
+  "state": "Gas",
+  "fact": "Radon forms naturally as radium decays in rocks and soil."
  },
  {
   "n": 87,
   "name": "Francium",
   "s": "Fr",
   "x": -8.5,
-  "z": 1.75
+  "z": 1.75,
+  "isotope": 223,
+  "category": "Alkali metal",
+  "state": "Unknown",
+  "fact": "Marguerite Perey discovered francium in 1939 while studying actinium."
  },
  {
   "n": 88,
   "name": "Radium",
   "s": "Ra",
   "x": -7.5,
-  "z": 1.75
+  "z": 1.75,
+  "isotope": 226,
+  "category": "Alkaline earth metal",
+  "state": "Solid",
+  "fact": "Radium takes its name from the Latin word for ray."
  },
  {
   "n": 89,
   "name": "Actinium",
   "s": "Ac",
   "x": -6.5,
-  "z": 4.25
+  "z": 4.25,
+  "isotope": 227,
+  "category": "Actinide",
+  "state": "Solid",
+  "fact": "Actinium gave the actinide series its name."
  },
  {
   "n": 90,
   "name": "Thorium",
   "s": "Th",
   "x": -5.5,
-  "z": 4.25
+  "z": 4.25,
+  "mass": "232.04",
+  "category": "Actinide",
+  "state": "Solid",
+  "fact": "Thorium is named after Thor, the Norse god of thunder."
  },
  {
   "n": 91,
   "name": "Protactinium",
   "s": "Pa",
   "x": -4.5,
-  "z": 4.25
+  "z": 4.25,
+  "mass": "231.04",
+  "category": "Actinide",
+  "state": "Solid",
+  "fact": "Its name reflects the decay of protactinium-231 into actinium."
  },
  {
   "n": 92,
   "name": "Uranium",
   "s": "U",
   "x": -3.5,
-  "z": 4.25
+  "z": 4.25,
+  "mass": "238.03",
+  "category": "Actinide",
+  "state": "Solid",
+  "fact": "Uranium was named after the planet Uranus."
  },
  {
   "n": 93,
   "name": "Neptunium",
   "s": "Np",
   "x": -2.5,
-  "z": 4.25
+  "z": 4.25,
+  "isotope": 237,
+  "category": "Actinide",
+  "state": "Solid",
+  "fact": "Neptunium follows uranium just as Neptune follows Uranus."
  },
  {
   "n": 94,
   "name": "Plutonium",
   "s": "Pu",
   "x": -1.5,
-  "z": 4.25
+  "z": 4.25,
+  "isotope": 244,
+  "category": "Actinide",
+  "state": "Solid",
+  "fact": "Plutonium-238 provides heat for power systems on Mars rovers."
  },
  {
   "n": 95,
   "name": "Americium",
   "s": "Am",
   "x": -0.5,
-  "z": 4.25
+  "z": 4.25,
+  "isotope": 243,
+  "category": "Actinide",
+  "state": "Solid",
+  "fact": "Some smoke detectors contain americium-241."
  },
  {
   "n": 96,
   "name": "Curium",
   "s": "Cm",
   "x": 0.5,
-  "z": 4.25
+  "z": 4.25,
+  "isotope": 247,
+  "category": "Actinide",
+  "state": "Solid",
+  "fact": "Curium honours both Marie and Pierre Curie."
  },
  {
   "n": 97,
   "name": "Berkelium",
   "s": "Bk",
   "x": 1.5,
-  "z": 4.25
+  "z": 4.25,
+  "isotope": 247,
+  "category": "Actinide",
+  "state": "Solid",
+  "fact": "Berkelium is named after Berkeley, California."
  },
  {
   "n": 98,
   "name": "Californium",
   "s": "Cf",
   "x": 2.5,
-  "z": 4.25
+  "z": 4.25,
+  "isotope": 251,
+  "category": "Actinide",
+  "state": "Solid",
+  "fact": "Californium takes its name from the state and university where it was discovered."
  },
  {
   "n": 99,
   "name": "Einsteinium",
   "s": "Es",
   "x": 3.5,
-  "z": 4.25
+  "z": 4.25,
+  "isotope": 252,
+  "category": "Actinide",
+  "state": "Solid",
+  "fact": "Einsteinium honours Albert Einstein."
  },
  {
   "n": 100,
   "name": "Fermium",
   "s": "Fm",
   "x": 4.5,
-  "z": 4.25
+  "z": 4.25,
+  "isotope": 257,
+  "category": "Actinide",
+  "state": "Unknown",
+  "fact": "Fermium is named after physicist Enrico Fermi."
  },
  {
   "n": 101,
   "name": "Mendelevium",
   "s": "Md",
   "x": 5.5,
-  "z": 4.25
+  "z": 4.25,
+  "isotope": 258,
+  "category": "Actinide",
+  "state": "Unknown",
+  "fact": "Mendelevium honours Dmitri Mendeleev, who developed the periodic table."
  },
  {
   "n": 102,
   "name": "Nobelium",
   "s": "No",
   "x": 6.5,
-  "z": 4.25
+  "z": 4.25,
+  "isotope": 259,
+  "category": "Actinide",
+  "state": "Unknown",
+  "fact": "Nobelium is named after Alfred Nobel."
  },
  {
   "n": 103,
   "name": "Lawrencium",
   "s": "Lr",
   "x": 7.5,
-  "z": 4.25
+  "z": 4.25,
+  "isotope": 266,
+  "category": "Actinide",
+  "state": "Unknown",
+  "fact": "Lawrencium honours Ernest Lawrence, inventor of the cyclotron."
  },
  {
   "n": 104,
   "name": "Rutherfordium",
   "s": "Rf",
   "x": -5.5,
-  "z": 1.75
+  "z": 1.75,
+  "isotope": 267,
+  "category": "Transition metal",
+  "state": "Unknown",
+  "fact": "Rutherfordium is the first element after the actinides."
  },
  {
   "n": 105,
   "name": "Dubnium",
   "s": "Db",
   "x": -4.5,
-  "z": 1.75
+  "z": 1.75,
+  "isotope": 268,
+  "category": "Transition metal",
+  "state": "Unknown",
+  "fact": "Dubnium takes its name from the Russian city of Dubna."
  },
  {
   "n": 106,
   "name": "Seaborgium",
   "s": "Sg",
   "x": -3.5,
-  "z": 1.75
+  "z": 1.75,
+  "isotope": 269,
+  "category": "Transition metal",
+  "state": "Unknown",
+  "fact": "Seaborgium was named while Glenn Seaborg was still alive."
  },
  {
   "n": 107,
   "name": "Bohrium",
   "s": "Bh",
   "x": -2.5,
-  "z": 1.75
+  "z": 1.75,
+  "isotope": 270,
+  "category": "Transition metal",
+  "state": "Unknown",
+  "fact": "Bohrium honours Niels Bohr, who proposed an early atomic model."
  },
  {
   "n": 108,
   "name": "Hassium",
   "s": "Hs",
   "x": -1.5,
-  "z": 1.75
+  "z": 1.75,
+  "isotope": 269,
+  "category": "Transition metal",
+  "state": "Unknown",
+  "fact": "Hassium takes its name from Hesse, a German state."
  },
  {
   "n": 109,
   "name": "Meitnerium",
   "s": "Mt",
   "x": -0.5,
-  "z": 1.75
+  "z": 1.75,
+  "isotope": 278,
+  "category": "Transition metal",
+  "state": "Unknown",
+  "fact": "Meitnerium honours physicist Lise Meitner."
  },
  {
   "n": 110,
   "name": "Darmstadtium",
   "s": "Ds",
   "x": 0.5,
-  "z": 1.75
+  "z": 1.75,
+  "isotope": 281,
+  "category": "Transition metal",
+  "state": "Unknown",
+  "fact": "Darmstadtium is named after Darmstadt, where it was discovered."
  },
  {
   "n": 111,
   "name": "Roentgenium",
   "s": "Rg",
   "x": 1.5,
-  "z": 1.75
+  "z": 1.75,
+  "isotope": 282,
+  "category": "Transition metal",
+  "state": "Unknown",
+  "fact": "Roentgenium honours Wilhelm Röntgen, who discovered X-rays."
  },
  {
   "n": 112,
   "name": "Copernicium",
   "s": "Cn",
   "x": 2.5,
-  "z": 1.75
+  "z": 1.75,
+  "isotope": 285,
+  "category": "Transition metal",
+  "state": "Unknown",
+  "fact": "Copernicium is named after astronomer Nicolaus Copernicus."
  },
  {
   "n": 113,
   "name": "Nihonium",
   "s": "Nh",
   "x": 3.5,
-  "z": 1.75
+  "z": 1.75,
+  "isotope": 286,
+  "category": "Post-transition metal",
+  "state": "Unknown",
+  "fact": "Nihonium was the first element named by a team in Asia."
  },
  {
   "n": 114,
   "name": "Flerovium",
   "s": "Fl",
   "x": 4.5,
-  "z": 1.75
+  "z": 1.75,
+  "isotope": 289,
+  "category": "Post-transition metal",
+  "state": "Unknown",
+  "fact": "Flerovium is named after the Flerov Laboratory in Dubna."
  },
  {
   "n": 115,
   "name": "Moscovium",
   "s": "Mc",
   "x": 5.5,
-  "z": 1.75
+  "z": 1.75,
+  "isotope": 290,
+  "category": "Post-transition metal",
+  "state": "Unknown",
+  "fact": "Moscovium takes its name from the Moscow region."
  },
  {
   "n": 116,
   "name": "Livermorium",
   "s": "Lv",
   "x": 6.5,
-  "z": 1.75
+  "z": 1.75,
+  "isotope": 293,
+  "category": "Post-transition metal",
+  "state": "Unknown",
+  "fact": "Livermorium honours Lawrence Livermore National Laboratory."
  },
  {
   "n": 117,
   "name": "Tennessine",
   "s": "Ts",
   "x": 7.5,
-  "z": 1.75
+  "z": 1.75,
+  "isotope": 294,
+  "category": "Halogen",
+  "state": "Unknown",
+  "fact": "Tennessine is named after the US state of Tennessee."
  },
  {
   "n": 118,
   "name": "Oganesson",
   "s": "Og",
   "x": 8.5,
-  "z": 1.75
+  "z": 1.75,
+  "isotope": 294,
+  "category": "Noble gas",
+  "state": "Unknown",
+  "fact": "Oganesson completes the seventh row of the periodic table."
  }
 ];

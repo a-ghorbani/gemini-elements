@@ -9,7 +9,8 @@ Open `index.html` in a recent browser with the other files in the same folder. T
 ## Controls
 
 - Drag to rotate. Right-drag to pan. Scroll or pinch to zoom.
-- Select a model to see prices, results and sources.
+- Hover over any element or tap it for a chemistry fact. Tap away to dismiss.
+- Select a model to see prices, results, chemistry and sources.
 - Open the benchmark selector to choose a metric. An outlined tile indicates an unavailable score.
 - Use the arrow keys to rotate, + and − to zoom, and R to reset the camera.
 
@@ -21,7 +22,7 @@ The 12 benchmarks include five from [Artificial Analysis](https://artificialanal
 
 - `benchmarks.js` contains the results, definitions and source links.
 - `app.js` contains model identifiers, prices, interactions and the 3D renderer.
-- `elements.js` contains the periodic table.
+- `elements.js` contains the periodic table and element facts. Average atomic masses use [CIAAW abridged weights](https://ciaaw.org/abridged-atomic-weights.htm). When no standard atomic weight exists, the card names a representative isotope. States refer to 20 °C at atmospheric pressure. See the [Royal Society of Chemistry](https://periodic-table.rsc.org/) for more detail.
 - `index.html` and `style.css` define the layout and appearance.
 
 ## Credits
