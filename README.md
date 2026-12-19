@@ -9,7 +9,7 @@ Open `index.html` in a recent browser with the other files in the same folder. T
 ## Controls
 
 - Drag to rotate. Right-drag to pan. Scroll or pinch to zoom.
-- Hover for a chemistry fact. Click or tap an element to see an animated neutral atom. Pause motion with the button or use your device’s reduced motion setting.
+- Hover over any element or model card to preview an animated neutral atom. Click or tap for the full details. Pause motion with the button or use your device’s reduced motion setting.
 - Select a model for its release date, typical uses, API limits, thinking levels, chemistry and sources. Titanium has limited public specifications.
 - Toggle **Lineage** in either view to see which models are based on earlier ones. Arrows point from the base model to the adaptation.
 - Open **Data & sources** for [Google’s explanation of the element names](https://www.youtube.com/watch?v=sUcvhFGc4mw&t=1344s).
@@ -29,7 +29,7 @@ The 12 benchmarks include five from [Artificial Analysis](https://artificialanal
 
 ## Atom diagrams
 
-The diagrams show one example isotope of each element. Each nucleus contains the indicated number of protons and neutrons. Rings illustrate electron counts per shell. Motion and distances are schematic. Stability describes the selected isotope, independent of the average atomic mass. For example, carbon-12 is stable even though carbon-14 is radioactive.
+The canvas renderer in `atom.js` shows one example isotope of each element. Each nucleus contains the indicated number of protons and neutrons. Rings illustrate electron counts per shell. Motion and distances are schematic. Stability describes the selected isotope, independent of the average atomic mass. For example, carbon-12 is stable even though carbon-14 is radioactive.
 
 References include [isotopic abundances](https://ciaaw.org/isotopic-abundances.htm), [radioactive elements](https://www.ciaaw.org/radioactive-elements.htm) and [electron configurations](https://en.wikipedia.org/wiki/Electron_configurations_of_the_elements_(data_page)). Some configurations for heavy elements are theoretical.
 

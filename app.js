@@ -90,7 +90,9 @@ function populate(){
       b.className="model";
       b.style.setProperty("--rgb",m.color.join(" "));
       b.addEventListener("click",()=>showModel(m));
-      b.addEventListener("pointerenter",()=>setHover(m));
+      b.addEventListener("pointerenter",e=>{
+        if(e.pointerType==="mouse")showTip(m,local(e));
+      });
       b.addEventListener("pointerleave",()=>setHover(null));
       b.addEventListener("focus",()=>setHover(m));
       b.addEventListener("blur",()=>setHover(null));
@@ -108,11 +110,15 @@ const aaNote="Artificial Analysis used xhigh reasoning for Hydrogen, Helium and 
 function showDialog(content,shade,wide=false){
   stopOrbit();setHover(null);
   dialog.classList.toggle("wide",wide);
+  atomRenderer.stop(dialog);
   el("copy").innerHTML=content;
   dialog.style.setProperty("--rgb",shade.join(" "));
   if(!dialog.open)dialog.showModal();
   dialog.querySelector(".sheet").scrollTop=0;
+  const scene=dialog.querySelector(".atomScene");
+  if(scene)atomRenderer.start(scene,elements[scene.dataset.element-1]);
 }
+dialog.addEventListener("close",()=>atomRenderer.stop(dialog));
 function sources(key){
   const list=(catalog[key].sources||[]).map(ref);
   if(aaTests.includes(key)){
@@ -134,26 +140,14 @@ function radioactive(m){
  // The selected examples below bismuth use stable nuclides except Tc and Pm.
  return m.n===43||m.n===61||m.n>=83;
 }
+function atomCanvas(m){
+ return '<canvas class="atomScene" data-element="'+m.n+'" aria-hidden="true"></canvas>';
+}
 function atomView(m){
  const total=m.isotope,neutrons=total-m.n;
- const disk=(r,angle,size,kind)=>'<circle class="'+kind+'" cx="'+(r*Math.cos(angle)).toFixed(2)+'" cy="'+(r*Math.sin(angle)).toFixed(2)+'" r="'+size+'"/>';
- // A compact sunflower pattern keeps each nucleon visible even for heavy atoms.
- const size=Math.min(8,24/Math.sqrt(total));
- let nucleus="",rings="";
- for(let i=0;i<total;i++){
-   const proton=Math.ceil((i+1)*m.n/total)>Math.ceil(i*m.n/total);
-   nucleus+=disk(total===1?0:1.16*size*Math.sqrt(i+.5),i*2.399963,size*(total<5?.72:.82),proton?"proton":"neutron");
- }
- m.shells.forEach((count,i)=>{
-   const radius=m.shells.length===1?68:36+i*58/(m.shells.length-1);
-   const dotSize=count>18?2.45:3.3;
-   rings+='<circle class="orbit" r="'+radius+'"/><g class="electrons" style="animation-duration:'+(9+i*4)+'s">';
-   for(let j=0;j<count;j++)rings+=disk(radius,i*1.37+2*Math.PI*j/count,dotSize,"electron");
-   rings+='</g>';
- });
  const count=(kind,n)=>'<div><i class="'+kind+'"></i>'+kind+(n===1?"":"s")+'<b>'+n+'</b></div>';
  return '<section class="atom" aria-label="Neutral atom">'+
-   '<svg viewBox="-101 -101 202 202" aria-hidden="true">'+rings+nucleus+'</svg>'+
+   atomCanvas(m)+
    '<div class="particles"><strong>'+m.s+'-'+total+'</strong>'+
    '<span class="'+(radioactive(m)?"unstable":"stable")+'">'+(radioactive(m)?"Radioactive":"Stable")+'</span>'+
    count("proton",m.n)+count("neutron",neutrons)+count("electron",m.n)+
@@ -163,10 +157,7 @@ function atomView(m){
 }
 el("copy").addEventListener("click",e=>{
  if(!e.target.matches(".motionControl"))return;
- const panel=e.target.closest(".atom");
- const running=getComputedStyle(panel.querySelector(".electrons")).animationPlayState==="running";
- panel.style.setProperty("--play",running?"paused":"running");
- e.target.textContent=(running?"Play":"Pause")+" motion";
+ atomRenderer.toggle(e.target.closest(".atom").querySelector("canvas"));
 });
 function showElement(m){
  if(m.id)return showModel(m);
@@ -207,7 +198,7 @@ function showModel(m){
 el("info").onclick=()=>showDialog('<h2 id="modalTitle">Data &amp; sources</h2><p>Each model sits on its namesake element. Select a benchmark to change the height of the columns. Missing scores appear as dashes and outlined tiles.</p>'+
 '<h3>Why elements?</h3><p>Gemini product lead Tulsee Doshi explained that element names make versions easier to tell apart while giving the family a playful theme. Atomic numbers indicate positions on the periodic table. They don’t rank the models. '+link("https://www.youtube.com/watch?v=sUcvhFGc4mw&t=1344s","Watch the Google Cloud interview at 22:24")+'</p>'+
 '<h3>Model lineage</h3><p>Arrows point from the base model to its adaptation. DeepMind documents these links in the '+descendants.map(m=>link(cardUrl(m),m.name)).join(", ")+' model cards. Only documented connections appear here.</p>'+
-'<h3>Element facts</h3><p>Hover for a fact or select a tile to see a neutral atom. The isotope label identifies the example shown. Other isotopes may have different stability. See '+link("https://ciaaw.org/isotopic-abundances.htm","isotopic abundances")+', '+link("https://www.ciaaw.org/radioactive-elements.htm","radioactive elements")+' and '+link("https://en.wikipedia.org/wiki/Electron_configurations_of_the_elements_(data_page)","shell configurations")+'. Masses use '+link("https://ciaaw.org/abridged-atomic-weights.htm","CIAAW atomic weights")+'. Elements without a standard weight show one isotope. States refer to 20 °C at atmospheric pressure. Explore the '+link("https://periodic-table.rsc.org/","Royal Society of Chemistry periodic table")+' for more.</p>'+
+'<h3>Element facts</h3><p>Hover for an animated atom or tap a tile to explore its isotope. The isotope label identifies the example shown. Other isotopes may have different stability. See '+link("https://ciaaw.org/isotopic-abundances.htm","isotopic abundances")+', '+link("https://www.ciaaw.org/radioactive-elements.htm","radioactive elements")+' and '+link("https://en.wikipedia.org/wiki/Electron_configurations_of_the_elements_(data_page)","shell configurations")+'. Masses use '+link("https://ciaaw.org/abridged-atomic-weights.htm","CIAAW atomic weights")+'. Elements without a standard weight show one isotope. States refer to 20 °C at atmospheric pressure. Explore the '+link("https://periodic-table.rsc.org/","Royal Society of Chemistry periodic table")+' for more.</p>'+
 assessment()+
 '<h3>Comparing results</h3><p>SEC-bench Pro, CWE-bench v2 and Gray Swan IPI 2.0 cover all six models. Higher scores are better except for Gray Swan, where a lower attack success rate is better.</p>'+
 '<p class="note">'+aaNote+' Other providers may use different settings. The chart keeps each provider’s results separate.</p>'+
@@ -737,6 +728,7 @@ function setHover(m){
  hover=m;
  for(const entry of models)entry.button.classList.toggle("lit",m===entry);
  canvas.style.cursor=m&&m.n?"pointer":"";
+ atomRenderer.stop(el("tooltip"));
  el("tooltip").hidden=true;
  askFrame();
 }
@@ -759,18 +751,30 @@ function showTip(m,p,touch=false){
  if(!m)return;
  const tip=el("tooltip");
  if(tip.hidden){
-   tip.innerHTML=m.n?chemistry(m)+'<div class="atomHint">'+m.s+'-'+m.isotope+' · '+(radioactive(m)?"Radioactive":"Stable")+' · Click for atom</div>':m.name+" · "+m.s;
+   tip.classList.toggle("preview",!!m.n);
+   if(m.n){
+     const unstable=radioactive(m);
+     tip.innerHTML='<div class="atomTitle"><strong>'+m.name+'</strong><span>'+m.s+'-'+m.isotope+'</span>'+
+       '<b class="'+(unstable?"unstable":"stable")+'">'+(unstable?"Radioactive":"Stable")+'</b></div>'+
+       atomCanvas(m)+'<div class="atomCounts">'+
+       '<span><i class="proton"></i>'+m.n+' p⁺</span><span><i class="neutron"></i>'+(m.isotope-m.n)+' n⁰</span>'+
+       '<span><i class="electron"></i>'+m.n+' e⁻</span></div>'+
+       '<div class="atomFacts">No. '+m.n+' · '+m.category+(m.mass?' · '+m.mass+' u':'')+
+       (m.state==="Unknown"?'':' · '+m.state+' at 20 °C')+'</div><div class="atomFact">'+m.fact+'</div>';
+   }else tip.textContent=m.name+" · "+m.s;
    if(m.id){
      tip.innerHTML+='<div class="modelSummary" style="color:'+color(m)+'">Gemini '+m.name+suffix(m)+
        ' · '+benchmarkName()+' '+filledName(m,benchmark)+'</div>';
    }
    tip.hidden=false;
+   if(m.n)atomRenderer.start(tip.querySelector("canvas"),m);
    tipW=tip.offsetWidth;tipH=tip.offsetHeight;
  }
- const gap=touch?28:15;
- const x=touch?p.x-tipW/2:p.x+gap+tipW<W-6?p.x+gap:p.x-gap-tipW;
- const y=p.y-tipH-gap>=6?p.y-tipH-gap:p.y+gap;
- tip.style.transform="translate("+clamp(x,6,W-tipW-6)+"px,"+clamp(y,6,H-tipH-6)+"px)";
+ const rect=canvas.getBoundingClientRect();
+ const px=p.x+rect.left,py=p.y+rect.top,gap=touch?28:20;
+ const x=px+gap+tipW<=innerWidth-8?px+gap:px-gap-tipW;
+ const y=py-tipH*.48;
+ tip.style.transform="translate("+clamp(x,8,innerWidth-tipW-8)+"px,"+clamp(y,8,innerHeight-tipH-8)+"px)";
 }
 document.addEventListener("pointerdown",e=>{
  if(e.target!==canvas)setHover(null);
@@ -793,7 +797,7 @@ canvas.addEventListener("pointerdown",e=>{
 canvas.addEventListener("pointermove",e=>{
  const p=local(e);
  if(!drag){
-   if(e.pointerType!=="mouse"||spin)return;
+   if(e.pointerType!=="mouse"||spin||dialog.open)return;
    showTip(hit(p),p);
    return;
  }

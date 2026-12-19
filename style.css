@@ -49,15 +49,32 @@ select:hover{color:#fff;background:#7ea4e815}
 #hints span{display:inline-flex;align-items:center;gap:7px}
 #hints svg{width:16px;height:16px;color:#a1b5d1}
 #mobilehint{display:none}
-#tooltip{position:absolute;pointer-events:none;background:#0d1728f5;border:1px solid var(--edge);border-radius:8px;box-shadow:0 8px 18px #01040a77;line-height:1.35;padding:9px 13px;z-index:3;font-size:.88rem}
-#tooltip{width:min(286px,calc(100% - 12px));max-height:calc(100% - 12px);padding:13px 15px;border-radius:13px}
+#tooltip{position:fixed;top:0;left:0;pointer-events:none;z-index:8;width:min(318px,calc(100vw - 16px));background:linear-gradient(155deg,#132239,#080f1d 56%);border:1px solid #91baff4d;border-radius:20px;box-shadow:0 16px 48px #000a,inset 0 1px #ffffff12;line-height:1.4;padding:15px 17px;font-size:.88rem}
+#tooltip:not(.preview){width:auto}
+.atomTitle,.atomCounts,.atomCounts span{display:flex;align-items:center}
+.atomTitle{gap:9px}
+.atomTitle strong{font-size:1.12rem;letter-spacing:-.03em}
+.atomTitle span{color:#acbdd6;font-size:.8rem}
+.atomTitle b{margin-left:auto;font-size:.72rem;border:1px solid currentColor;border-radius:18px;padding:2px 8px;font-weight:400}
+.atomScene{display:block;width:100%;aspect-ratio:1/1}
+.preview .atomScene{height:clamp(128px,30vh,244px);aspect-ratio:auto}
+.atomCounts{justify-content:space-around;border-block:1px solid var(--line);padding:8px 0;font-size:.84rem;font-variant-numeric:tabular-nums}
+.atomCounts span{gap:7px}
+.atomCounts i{border-radius:50%;width:7px;height:7px}
+.atomFacts{font-size:.77rem;color:#acc3df;margin:10px 0 5px}
+.atomFact{font-size:.87rem}
+@media(max-height:465px){
+ #tooltip.preview{width:min(450px,calc(100vw - 16px));padding:10px 12px}
+ .preview .atomScene{float:left;width:42%;height:145px;margin-right:10px}
+ .preview:after{content:"";display:block;clear:both}
+ .atomCounts{margin-top:7px}
+}
 .chemistry{color:#bdcbe1;font-size:.84rem;line-height:1.45}
 .chemistry strong{color:var(--text);font-size:1rem}
 .chemistry span{display:inline-block;margin-left:9px;color:var(--dim);font-size:.76rem}
 .chemistry .fact,.modelSummary{border-top:1px solid var(--line);margin-top:8px;padding-top:8px;color:var(--text)}
 .modelSummary{font-size:.81rem;font-weight:700}
 .sheet .chemistry{padding:14px 16px;border:1px solid var(--edge);background:#ffffff05;border-radius:12px;margin:12px 0}
-@media(max-height:520px){#tooltip{padding:6px 10px;width:min(350px,calc(100% - 12px))}#tooltip .chemistry{font-size:.76rem}#tooltip .fact,.modelSummary{margin-top:3px;padding-top:3px}}
 footer{padding:0 var(--pad) clamp(18px,3.2vh,38px);position:relative;pointer-events:none}
 .caption,.caption>div{display:flex;align-items:center}
 .caption{justify-content:space-between;font-size:.8125rem;color:var(--dim);margin-bottom:13px;letter-spacing:.005em}
@@ -151,7 +168,6 @@ h3{font-size:1rem;margin:20px 0 5px;letter-spacing:-.015em}
   #layout button:first-child span{display:none}#layout button:first-child:after{content:"Table"}#info{padding:0 4px}#heightLabel:before{content:""}
 }
 @media(max-width:355px){h1 img{display:none}h1{font-size:1rem}#layout button{padding:0 5px}}
-#tooltip{top:0;left:0}
 .heightIcon{display:none}
 @media(min-width:971px) and (max-width:1160px){
   .prices{flex-direction:column;align-items:stretch}
@@ -324,13 +340,7 @@ h3{font-size:1rem;margin:20px 0 5px;letter-spacing:-.015em}
 @media(max-width:395px){#mobilehint{max-width:45%;white-space:normal;bottom:8px}}
 
 /* Schematic atom */
-.atomHint{color:#a7c7f7;margin-top:8px;font-size:.78rem}
-.atom{display:grid;grid-template-columns:1.15fr 1fr;gap:12px 18px;align-items:center;margin:18px 0;padding:16px;border:1px solid var(--edge);border-radius:16px;background:radial-gradient(circle at 25% 44%,#132e4c,#080f1c 60%)}
-.atom svg{width:100%;display:block}
-.orbit{fill:none;stroke:#719ec958;stroke-width:.8}
-.electrons{animation:revolve linear infinite;animation-play-state:var(--play,running)}
-@keyframes revolve{to{transform:rotate(360deg)}}
-@media(prefers-reduced-motion:reduce){.atom{--play:paused}}
+.atom{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px 18px;align-items:center;margin:18px 0;padding:16px;border:1px solid var(--edge);border-radius:16px;background:radial-gradient(circle at 25% 44%,#132e4c,#080f1c 60%)}
 .proton{fill:#ff907a;background:#ff907a}
 .neutron{fill:#b4bfd9;background:#b4bfd9}
 .electron{fill:#56e4ff;background:#56e4ff}
@@ -348,7 +358,7 @@ h3{font-size:1rem;margin:20px 0 5px;letter-spacing:-.015em}
 .motionControl:hover{background:#274465}
 @media(max-width:480px){
  .atom{grid-template-columns:1fr;padding:12px;gap:10px}
- .atom svg{max-width:205px;margin:auto}
+ .atom .atomScene{max-width:250px;margin:auto}
  .particles{display:grid;grid-template-columns:1fr auto;align-items:center;gap:3px}
  .particles div{grid-column:1/-1}
  .particles span,.particles small,.motionControl{margin:0}
