@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+ <defs>
+ <linearGradient id="a" x1="0.05" x2="0.90" y1="0.13" y2="0.87">
+ <stop stop-color="#f8a5ba"/><stop offset="0.26" stop-color="#b588fd"/><stop offset=".55" stop-color="#668bff"/><stop offset="1" stop-color="#45ddff"/>
+ </linearGradient>
+ <radialGradient id="b" cx=".1" cy=".74" r=".65">
+ <stop stop-color="#65f4d0"/><stop offset="1" stop-color="#4ab7ff" stop-opacity="0"/>
+ </radialGradient>
+ <path id="spark" d="M30.92 2.45Q32-.4 33.08 2.45C36.09 19.16 44.26 27.69 61.55 30.92Q64.4 32 61.55 33.08C44.26 36.31 36.09 44.84 33.08 61.55Q32 64.4 30.92 61.55C27.91 44.84 19.74 36.31 2.45 33.08Q-.4 32 2.45 30.92C19.74 27.69 27.91 19.16 30.92 2.45Z"/>
+ </defs>
+ <use href="#spark" fill="url(#a)"/><use href="#spark" fill="url(#b)"/>
+</svg>

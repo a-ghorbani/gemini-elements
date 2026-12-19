@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070c17">
+<title>Gemini Elements · 3D periodic table</title>
+<meta name="description" content="Rotate the periodic table to compare six element-named Gemini models by benchmark score and token price.">
+<link rel="preload" href="fonts/700.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="fonts/400.woff" as="font" type="font/woff" crossorigin>
+<link rel="icon" href="star.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="atlas">
+  <header>
+    <h1><img src="star.svg" width="36" height="36" alt="">Gemini Elements</h1>
+    <div class="group switch" id="layout" aria-label="View" role="group">
+      <button data-layout="table" aria-pressed="true" aria-label="Periodic table"><span>Periodic table</span></button>
+      <button data-layout="compare" aria-pressed="false" aria-label="Compare models side by side"><span>Compare</span></button>
+    </div>
+    <div class="group utilities">
+      <button id="info" aria-label="Data and sources"><span>Data &amp; sources</span></button>
+      <button id="full" aria-label="Enter fullscreen" title="Enter fullscreen"></button>
+    </div>
+  </header>
+  <div id="stage">
+    <canvas id="scene" role="img" aria-label="3D periodic table of Gemini models. Heights show SEC-bench Pro. Data is listed below." tabindex="0">The six models and their values are listed below the plot.</canvas>
+    <div id="settings">
+      <div class="group switch" id="metric" role="group" aria-label="Column height">
+        <button data-metric="score" aria-pressed="true">Score</button>
+        <button data-metric="input" aria-pressed="false">Input price</button>
+        <button data-metric="output" aria-pressed="false">Output price</button>
+      </div>
+      <div class="benchwrap">
+        <button id="benchmark" aria-haspopup="dialog"><span id="bench">SEC-bench Pro</span><span id="count">6/6</span></button>
+        <span id="benchNote" aria-live="polite"></span>
+        <a id="aaCredit" target="_blank" rel="noopener noreferrer" hidden>Artificial Analysis<span>19 Dec 2026</span></a>
+      </div>
+    </div>
+    <div id="tools">
+      <div class="stack">
+        <button id="spin" aria-label="Auto-rotate" aria-pressed="false" title="Auto-rotate"></button>
+        <button id="top" aria-label="View from above" title="View from above"></button>
+        <button id="home" aria-label="Reset view" title="Reset view (R)"></button>
+      </div>
+      <div class="stack">
+        <button id="plus" aria-label="Zoom in" title="Zoom in (+)"></button>
+        <button id="minus" aria-label="Zoom out" title="Zoom out (−)"></button>
+      </div>
+    </div>
+    <div id="hints"><span>Drag to rotate</span><span>Scroll to zoom</span><span>Right-drag to pan</span></div>
+    <div id="mobilehint">Drag to rotate · Pinch to zoom</div>
+    <div id="tooltip" hidden></div>
+  </div>
+  <footer>
+    <div class="caption"><div><strong id="heightLabel">SEC-bench Pro</strong><span aria-live="polite" id="scaleLabel">0–100%</span></div><div><span class="limited">* Partner access</span><span class="archive">† Historical</span><span class="divider">·</span>USD per 1M tokens<span class="dot">·</span><span>19 Dec 2026</span></div></div>
+    <div id="cards" role="group" aria-label="Model details"></div>
+  </footer>
+</main>
+<dialog id="detail" aria-labelledby="modalTitle">
+  <div class="sheet">
+    <button class="dismiss" aria-label="Close dialog"></button>
+    <div id="copy"></div>
+  </div>
+</dialog>
+<script src="elements.js"></script>
+<script src="benchmarks.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
