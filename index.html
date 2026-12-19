@@ -27,10 +27,15 @@
   <div id="stage">
     <canvas id="scene" role="img" aria-label="3D periodic table of Gemini models. Heights show SEC-bench Pro. Data is listed below." tabindex="0">The six models and their values are listed below the plot.</canvas>
     <div id="settings">
-      <div class="group switch" id="metric" role="group" aria-label="Column height">
-        <button data-metric="score" aria-pressed="true">Score</button>
-        <button data-metric="input" aria-pressed="false">Input price</button>
-        <button data-metric="output" aria-pressed="false">Output price</button>
+      <div class="chartControls">
+        <div class="group switch" id="metric" role="group" aria-label="Column height">
+          <button data-metric="score" aria-pressed="true">Score</button>
+          <button data-metric="input" aria-pressed="false">Input price</button>
+          <button data-metric="output" aria-pressed="false">Output price</button>
+        </div>
+        <button id="lineage" aria-pressed="false" aria-controls="scene ancestry" title="Show model lineage">
+          <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 6v8M5 12q10 0 10-6"/><circle cx="5" cy="4" r="2"/><circle cx="5" cy="16" r="2"/><circle cx="15" cy="4" r="2"/></svg>Lineage
+        </button>
       </div>
       <div class="benchwrap">
         <button id="benchmark" aria-haspopup="dialog"><span id="bench">SEC-bench Pro</span><span id="count">6/6</span></button>
@@ -49,6 +54,7 @@
         <button id="minus" aria-label="Zoom out" title="Zoom out (−)"></button>
       </div>
     </div>
+    <div id="ancestry" role="status" hidden></div>
     <div id="hints"><span>Hover for facts</span><span>Drag to rotate</span><span>Scroll to zoom</span><span>Right-drag to pan</span></div>
     <div id="mobilehint">Tap for facts · Drag to rotate · Pinch to zoom</div>
     <div id="tooltip" role="tooltip" hidden></div>

@@ -295,3 +295,62 @@ h3{font-size:1rem;margin:20px 0 5px;letter-spacing:-.015em}
   .modalHead h2{font-size:1.28rem}
   .modalHead small{font-size:.76rem}
 }
+
+/* Model details and lineage */
+.chartControls{display:flex;align-items:center;gap:8px}
+#lineage{height:39px;gap:6px;border:1px solid var(--edge);background:#101b2cee;color:#c6d6ee;padding:0 12px;border-radius:11px;font-size:.86rem}
+#lineage:hover{background:#1b2c45}
+#lineage[aria-pressed=true]{background:#203e65;color:white;border-color:#83baff}
+.showLineage #hints,.showLineage #mobilehint{display:none}
+#ancestry:not([hidden]){display:flex;gap:20px;align-items:center;position:absolute;bottom:9px;left:50%;transform:translateX(-50%);white-space:nowrap;pointer-events:none;color:#aabedb;font-size:.84rem;padding:8px 14px;border:1px solid var(--edge);border-radius:11px;background:#0c1423ed}
+.sheet .purpose{margin:14px 0 0;color:rgb(var(--rgb));font-weight:700}
+.specs{display:grid;grid-template-columns:auto 1fr;gap:9px 18px;font-size:.91rem;line-height:1.4;margin:16px 0 8px}
+.specs dt{color:#a7bad5}
+.specs dd{margin:0;text-align:right}
+.sheet .specs+.note{margin-bottom:18px}
+@media(max-width:600px){
+ .chartControls{gap:5px}
+ #lineage{font-size:.77rem;gap:4px;padding:0 7px;height:38px}
+ #ancestry:not([hidden]){bottom:47px;font-size:.73rem;gap:2px;flex-direction:column;padding:4px 11px}
+ .specs{font-size:.84rem;gap:8px 12px}
+ #mobilehint{font-size:.7rem}
+}
+@media(max-width:365px){
+ #lineage svg{display:none}
+ #metric button{padding:0 6px}
+ #mobilehint{max-width:45%;white-space:normal;bottom:8px}
+}
+@media(min-width:1650px){#lineage{height:48px}}
+@media(max-width:395px){#mobilehint{max-width:45%;white-space:normal;bottom:8px}}
+
+/* Schematic atom */
+.atomHint{color:#a7c7f7;margin-top:8px;font-size:.78rem}
+.atom{display:grid;grid-template-columns:1.15fr 1fr;gap:12px 18px;align-items:center;margin:18px 0;padding:16px;border:1px solid var(--edge);border-radius:16px;background:radial-gradient(circle at 25% 44%,#132e4c,#080f1c 60%)}
+.atom svg{width:100%;display:block}
+.orbit{fill:none;stroke:#719ec958;stroke-width:.8}
+.electrons{animation:revolve linear infinite;animation-play-state:var(--play,running)}
+@keyframes revolve{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.atom{--play:paused}}
+.proton{fill:#ff907a;background:#ff907a}
+.neutron{fill:#b4bfd9;background:#b4bfd9}
+.electron{fill:#56e4ff;background:#56e4ff}
+.particles{font-size:.85rem}
+.particles strong{font-size:1.15rem}
+.particles span{display:block;font-size:.8rem;margin:2px 0 9px}
+.stable{color:#79e3bc}
+.unstable{color:#ffcb78}
+.particles div{display:flex;align-items:center;gap:7px;line-height:1.72;color:#c5d2e7}
+.particles b{margin-left:auto;color:white}
+.particles i{width:8px;height:8px;border-radius:50%}
+.atom small{display:block;color:#a8bbd5;line-height:1.45;font-size:.77rem;grid-column:1/-1}
+.particles small{margin-top:7px}
+.motionControl{border:1px solid var(--edge);border-radius:8px;padding:6px 10px;margin-top:10px;font-size:.78rem;background:#182941}
+.motionControl:hover{background:#274465}
+@media(max-width:480px){
+ .atom{grid-template-columns:1fr;padding:12px;gap:10px}
+ .atom svg{max-width:205px;margin:auto}
+ .particles{display:grid;grid-template-columns:1fr auto;align-items:center;gap:3px}
+ .particles div{grid-column:1/-1}
+ .particles span,.particles small,.motionControl{margin:0}
+ .motionControl{grid-column:1/-1;margin-top:6px}
+}

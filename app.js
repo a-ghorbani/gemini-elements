@@ -25,6 +25,20 @@ record(6,'gemini-4-carbon',4,20,[50,234,201]);
 record(10,'gemini-4-neon',3,15,[255,102,171]);
 record(18,'gemini-4-argon',4,20,[255,181,77]);
 record(22,'Ti',6,30,[177,237,95]);
+// Direct relationships reported in DeepMind model cards. Keys are atomic numbers.
+const profiles={
+  1:{use:"Fast everyday tasks and multi-step workflows",date:"12 Nov",release:"introducing-gemini-4-Hydrogen/",output:"64K",thinking:"Low · Medium · High · XHigh"},
+  2:{use:"High-volume tasks that need quick responses",date:"18 Dec",release:"introducing-gemini-helium/",parent:1,output:"128K",thinking:"Minimal · Low · Medium · High · XHigh"},
+  6:{use:"Complex reasoning, research and verification",date:"10 Nov",release:"gemini-4-carbon-now-available/",parent:18,output:"64K",thinking:"Low · Medium · High"},
+  10:{use:"Coding and reasoning with a tighter token budget",date:"18 Nov",release:"introducing-gemini-4-neon/",parent:6,output:"64K",thinking:"Low · Medium · High · XHigh"},
+  18:{use:"Complex reasoning and long tasks before retirement",date:"13 Oct",release:"introducing-gemini-4-argon/",output:"64K",thinking:"Low · Medium · High"},
+  22:{use:"Cyber defense for approved Fairwind Beacon partners",date:"16 Dec",release:"gemini-titanium-frontier-cyber-defense/"}
+};
+const parentOf=m=>elements[profiles[m.n].parent-1];
+const descendants=models.filter(parentOf);
+const cardUrl=m=>deepmind+"model-cards/"+m.id+"/";
+const cloudDocs="https://docs.cloud.google.com/gemini/platform/models/";
+let lineage=false;
 const slots=[...elements,{x:-6.5,z:.75,s:"57–71",name:"Lanthanides"},{x:-6.5,z:1.75,s:"89–103",name:"Actinides"}];
 let metric="score",benchmark="sec",compare=false,hover=null,spin=false;
 const benchmarkName=key=>{const b=catalog[key||benchmark];return b.short||b.name};
@@ -116,6 +130,65 @@ function chemistry(m){
   return '<div class="chemistry"><strong>'+m.s+' · '+m.name+'</strong><span>Atomic number '+m.n+'</span>'+
     '<div>'+m.category+' · '+state+'</div><div>'+mass+'</div><div class="fact">'+m.fact+'</div></div>';
 }
+function radioactive(m){
+ // The selected examples below bismuth use stable nuclides except Tc and Pm.
+ return m.n===43||m.n===61||m.n>=83;
+}
+function atomView(m){
+ const total=m.isotope,neutrons=total-m.n;
+ const disk=(r,angle,size,kind)=>'<circle class="'+kind+'" cx="'+(r*Math.cos(angle)).toFixed(2)+'" cy="'+(r*Math.sin(angle)).toFixed(2)+'" r="'+size+'"/>';
+ // A compact sunflower pattern keeps each nucleon visible even for heavy atoms.
+ const size=Math.min(8,24/Math.sqrt(total));
+ let nucleus="",rings="";
+ for(let i=0;i<total;i++){
+   const proton=Math.ceil((i+1)*m.n/total)>Math.ceil(i*m.n/total);
+   nucleus+=disk(total===1?0:1.16*size*Math.sqrt(i+.5),i*2.399963,size*(total<5?.72:.82),proton?"proton":"neutron");
+ }
+ m.shells.forEach((count,i)=>{
+   const radius=m.shells.length===1?68:36+i*58/(m.shells.length-1);
+   const dotSize=count>18?2.45:3.3;
+   rings+='<circle class="orbit" r="'+radius+'"/><g class="electrons" style="animation-duration:'+(9+i*4)+'s">';
+   for(let j=0;j<count;j++)rings+=disk(radius,i*1.37+2*Math.PI*j/count,dotSize,"electron");
+   rings+='</g>';
+ });
+ const count=(kind,n)=>'<div><i class="'+kind+'"></i>'+kind+(n===1?"":"s")+'<b>'+n+'</b></div>';
+ return '<section class="atom" aria-label="Neutral atom">'+
+   '<svg viewBox="-101 -101 202 202" aria-hidden="true">'+rings+nucleus+'</svg>'+
+   '<div class="particles"><strong>'+m.s+'-'+total+'</strong>'+
+   '<span class="'+(radioactive(m)?"unstable":"stable")+'">'+(radioactive(m)?"Radioactive":"Stable")+'</span>'+
+   count("proton",m.n)+count("neutron",neutrons)+count("electron",m.n)+
+   '<small>Shells '+m.shells.join(" · ")+'</small>'+
+   '<button class="motionControl" type="button">'+(motion.matches?"Play":"Pause")+' motion</button></div>'+
+   '<small>Neutral atom · '+(m.n>=103?"Predicted shells. ":"")+'Stability refers to this isotope. Rings show electron counts per shell. Motion and distances are schematic.</small></section>';
+}
+el("copy").addEventListener("click",e=>{
+ if(!e.target.matches(".motionControl"))return;
+ const panel=e.target.closest(".atom");
+ const running=getComputedStyle(panel.querySelector(".electrons")).animationPlayState==="running";
+ panel.style.setProperty("--play",running?"paused":"running");
+ e.target.textContent=(running?"Play":"Pause")+" motion";
+});
+function showElement(m){
+ if(m.id)return showModel(m);
+ if(!m.n)return;
+ showDialog('<div class="modalHead">'+symbol(m)+'<h2 id="modalTitle">'+m.name+'</h2></div>'+atomView(m)+chemistry(m),[125,195,255]);
+}
+function specifications(m){
+  const profile=profiles[m.n],parent=parentOf(m);
+  const row=(label,detail)=>'<dt>'+label+'</dt><dd>'+detail+'</dd>';
+  const release=row(m.limited?"Partner launch":"Released",link(googleblog+profile.release,profile.date+" 2026"));
+  if(m.limited)return '<dl class="specs">'+release+'</dl><p class="note">Google’s launch announcement does not specify context, input formats, output limits, thinking levels or a parent model.</p>';
+  const children=descendants.filter(child=>parentOf(child)===m);
+  const outputSource=m.old||m.n===6?cloudDocs+"guides/"+m.id:cardUrl(m);
+  return '<dl class="specs">'+release+
+    (parent?row("Based on",link(cardUrl(m),parent.name)):"")+
+    (children.length?row("Adapted into",children.map(child=>link(cardUrl(child),child.name)).join(", ")):"")+
+    row("Context","1M tokens shared by input and output")+
+    row("Input","Text, images, audio and video")+
+    row("Text output",link(outputSource,profile.output+" tokens")+" per standard streaming request")+
+    row(link(cloudDocs+"capabilities/thinking","Thinking levels"),profile.thinking)+
+    '</dl><p class="note">Longer responses can use the remaining context across multiple segments. '+link(cardUrl(m),"DeepMind model card")+'</p>';
+}
 function showModel(m){
   const result=(key,name,val)=>'<div class="result '+((metric==="score"?benchmark:metric)===key?'selected':'')+'"><span>'+name+'</span><strong>'+val+'</strong></div>';
   const mainScore=result(benchmark,benchmarkName(),filledName(m,benchmark));
@@ -123,15 +196,18 @@ function showModel(m){
   const priceLink=m.limited?ref("tiBlog"):link(m.old?changes:prices+"#"+m.id,m.old?"Pricing history":"API pricing");
   const credit=aaTests.some(k=>Number.isFinite(m[k]))?'<p class="note">'+link(aaHome+"models/"+m.id,"Artificial Analysis")+' · '+([1,2,10].includes(m.n)?"xhigh":"high")+' reasoning · 19 Dec 2026</p>':"";
   showDialog('<div class="modalHead">'+symbol(m)+'<div><h2 id="modalTitle">Gemini '+m.name+'</h2><small>'+(m.limited?"Fairwind Beacon":m.id)+' &nbsp;·&nbsp; Atomic number '+m.n+'</small></div></div>'+
+  '<p class="purpose">'+profiles[m.n].use+'</p>'+
   '<div class="results">'+mainScore+result("input","Input per 1M tokens",money(m.input))+result("output","Output per 1M tokens",money(m.output))+'</div>'+
-  chemistry(m)+
+  specifications(m)+chemistry(m)+atomView(m)+
   (m.old?'<p class="legacy">'+historical+'</p>':m.limited?'<p class="restricted">'+partners+'</p>':'')+
   (m[benchmark]==null?'<p class="note">No comparable '+benchmarkName()+' result was available for '+m.name+'.</p>':"")+
   '<p class="note">USD per million tokens on 19 December 2026. '+priceLink+'</p>'+
   assessment()+'<h3>Other reported scores</h3><div class="results other">'+table+'</div>'+credit,m.color);
 }
 el("info").onclick=()=>showDialog('<h2 id="modalTitle">Data &amp; sources</h2><p>Each model sits on its namesake element. Select a benchmark to change the height of the columns. Missing scores appear as dashes and outlined tiles.</p>'+
-'<h3>Element facts</h3><p>Hover over or tap a tile to explore its chemistry. Masses use '+link("https://ciaaw.org/abridged-atomic-weights.htm","CIAAW atomic weights")+'. Elements without a standard weight show one isotope. States refer to 20 °C at atmospheric pressure. Explore the '+link("https://periodic-table.rsc.org/","Royal Society of Chemistry periodic table")+' for more.</p>'+
+'<h3>Why elements?</h3><p>Gemini product lead Tulsee Doshi explained that element names make versions easier to tell apart while giving the family a playful theme. Atomic numbers indicate positions on the periodic table. They don’t rank the models. '+link("https://www.youtube.com/watch?v=sUcvhFGc4mw&t=1344s","Watch the Google Cloud interview at 22:24")+'</p>'+
+'<h3>Model lineage</h3><p>Arrows point from the base model to its adaptation. DeepMind documents these links in the '+descendants.map(m=>link(cardUrl(m),m.name)).join(", ")+' model cards. Only documented connections appear here.</p>'+
+'<h3>Element facts</h3><p>Hover for a fact or select a tile to see a neutral atom. The isotope label identifies the example shown. Other isotopes may have different stability. See '+link("https://ciaaw.org/isotopic-abundances.htm","isotopic abundances")+', '+link("https://www.ciaaw.org/radioactive-elements.htm","radioactive elements")+' and '+link("https://en.wikipedia.org/wiki/Electron_configurations_of_the_elements_(data_page)","shell configurations")+'. Masses use '+link("https://ciaaw.org/abridged-atomic-weights.htm","CIAAW atomic weights")+'. Elements without a standard weight show one isotope. States refer to 20 °C at atmospheric pressure. Explore the '+link("https://periodic-table.rsc.org/","Royal Society of Chemistry periodic table")+' for more.</p>'+
 assessment()+
 '<h3>Comparing results</h3><p>SEC-bench Pro, CWE-bench v2 and Gray Swan IPI 2.0 cover all six models. Higher scores are better except for Gray Swan, where a lower attack success rate is better.</p>'+
 '<p class="note">'+aaNote+' Other providers may use different settings. The chart keeps each provider’s results separate.</p>'+
@@ -213,7 +289,7 @@ function fit(){
  const mobile=small();
  const left=mobile?20:Math.max(47,W*.053),right=mobile?(compare?20:42):Math.max(!compare&&W<965?144:109,W*.102);
  let top=compare?(mobile?97:Math.min(153,H*.27)):(mobile?104:Math.min(76,H*.139));
- let bottom=mobile?58:Math.min(48,H*.08);
+ let bottom=mobile?(lineage?106:58):Math.min(48,H*.08);
  const innerW=W-left-right,innerH=Math.max(100,H-top-bottom);
  const unit=Math.min(innerW/(x1-x0),innerH/(y1-y0));
  scale=unit*view.zoom;
@@ -481,6 +557,7 @@ function callouts(){
  const compact=small(),unit=clamp(Math.min(W/1360,H/632),.83,1.31);
  const fs=compact?12:Math.round(15.5*unit),vs=compact?15:Math.round(23*unit);
  const obstacles=[localBox(el("tools")),localBox(el("settings"))];
+ if(lineage)obstacles.push(localBox(el("ancestry")));
  const surface=compare?[]:surfaceHits.filter(cell=>!cell.m.id).map(cell=>lerp(cell.poly[0],cell.poly[2],.5));
  const avoid=models.map(m=>{
    const {cap:p,base:b,sz:s,w}=m.geo;
@@ -562,6 +639,31 @@ function callouts(){
    g.restore();
  }
 }
+function drawLineage(){
+ g.save();
+ for(const child of descendants){
+   const parent=parentOf(child),a=parent.geo.cap,b=child.geo.cap;
+   const dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy);
+   if(len<18)continue;
+   // Bow the connectors away from the bars, even as the camera rotates.
+   const bend=Math.min(65,len*.24)*(dx<0?1:-1);
+   const cx=(a.x+b.x)/2-bend*dy/len,cy=(a.y+b.y)/2+bend*dx/len;
+   const departure=Math.atan2(cy-a.y,cx-a.x);
+   const shift=Math.min(len*.22,parent.geo.sz*parent.geo.w*.87);
+   const start=offset(a,shift*Math.cos(departure),shift*Math.sin(departure));
+   const angle=Math.atan2(b.y-cy,b.x-cx);
+   const inset=Math.min(len*.22,Math.max(7,child.geo.sz*child.geo.w));
+   const end=offset(b,-inset*Math.cos(angle),-inset*Math.sin(angle));
+   const ink=color(child,.32),outline="#07111eee";
+   g.beginPath();g.moveTo(start.x,start.y);g.quadraticCurveTo(cx,cy,end.x,end.y);
+   g.lineWidth=5;g.strokeStyle=outline;g.stroke();
+   g.lineWidth=2;g.strokeStyle=ink;g.stroke();
+   dot(start,4,outline);dot(start,2.6,color(parent,.3));
+   const wing=t=>offset(end,-10*Math.cos(angle+t),-10*Math.sin(angle+t));
+   face([end,wing(.47),wing(-.47)],ink,outline,1);
+ }
+ g.restore();
+}
 function render(){
  const topMode=goal.pitch>Math.PI/2-.001;
  if(el("top").textContent!==(topMode?"3D":"Top")){
@@ -586,6 +688,7 @@ function render(){
    if(value(m)==null)unscored(m);
    else{compareOutline(m);column(m)}
  }
+ if(lineage)drawLineage();
  callouts();
 }
 
@@ -633,7 +736,7 @@ function setHover(m){
  if(m===hover)return;
  hover=m;
  for(const entry of models)entry.button.classList.toggle("lit",m===entry);
- canvas.style.cursor=m&&m.id?"pointer":"";
+ canvas.style.cursor=m&&m.n?"pointer":"";
  el("tooltip").hidden=true;
  askFrame();
 }
@@ -656,7 +759,7 @@ function showTip(m,p,touch=false){
  if(!m)return;
  const tip=el("tooltip");
  if(tip.hidden){
-   tip.innerHTML=m.n?chemistry(m):m.name+" · "+m.s;
+   tip.innerHTML=m.n?chemistry(m)+'<div class="atomHint">'+m.s+'-'+m.isotope+' · '+(radioactive(m)?"Radioactive":"Stable")+' · Click for atom</div>':m.name+" · "+m.s;
    if(m.id){
      tip.innerHTML+='<div class="modelSummary" style="color:'+color(m)+'">Gemini '+m.name+suffix(m)+
        ' · '+benchmarkName()+' '+filledName(m,benchmark)+'</div>';
@@ -718,7 +821,7 @@ function pointerEnd(e){
  drag=null;canvas.classList.remove("dragging");
  if(wasClick&&e.type==="pointerup"){
    const m=hit(local(e));
-   if(m?.id)showModel(m);
+   if(m?.n)showElement(m);
    else if(m&&e.pointerType!=="mouse")showTip(m,local(e),true);
  }
 }
@@ -734,6 +837,28 @@ el('plus').onclick=()=>zoom(1.24);
 el('minus').onclick=()=>zoom(1/1.24);
 el('home').onclick=()=>reset();
 el('top').onclick=()=>reset(goal.pitch<Math.PI/2-.001);
+el("lineage").onclick=()=>{
+ lineage=!lineage;
+ setPressed(el("lineage"),lineage);
+ el("lineage").title=lineage?"Hide model lineage":"Show model lineage";
+ el("stage").classList.toggle("showLineage",lineage);
+ const legend=el("ancestry");
+ legend.hidden=!lineage;
+ legend.innerHTML="";
+ if(lineage){
+   for(const root of models.filter(m=>!parentOf(m)&&descendants.some(c=>parentOf(c)===m))){
+     const chain=document.createElement("span");
+     for(let m=root;m;m=descendants.find(c=>parentOf(c)===m)){
+       if(chain.childNodes.length)chain.append(" → ");
+       const label=document.createElement("b");
+       label.style.color=color(m,.24);label.textContent=m.name;
+       chain.append(label);
+     }
+     legend.append(chain);
+   }
+ }
+ setHover(null);askFrame();
+};
 el('spin').onclick=()=>{
  if(spin)stopOrbit();
  else{spin=true;setHover(null);setPressed(el("spin"),true);el("spin").title="Pause rotation";el("spin").textContent="Pause";askFrame()}

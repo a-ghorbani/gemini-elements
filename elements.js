@@ -9,7 +9,11 @@ const elements=[
   "mass": "1.0080",
   "category": "Nonmetal",
   "state": "Gas",
-  "fact": "Stars fuse hydrogen into helium."
+  "fact": "Stars fuse hydrogen into helium.",
+  "shells": [
+   1
+  ],
+  "isotope": 1
  },
  {
   "n": 2,
@@ -20,7 +24,11 @@ const elements=[
   "mass": "4.0026",
   "category": "Noble gas",
   "state": "Gas",
-  "fact": "Astronomers detected helium in sunlight before finding it on Earth."
+  "fact": "Astronomers detected helium in sunlight before finding it on Earth.",
+  "shells": [
+   2
+  ],
+  "isotope": 4
  },
  {
   "n": 3,
@@ -31,7 +39,12 @@ const elements=[
   "mass": "6.94",
   "category": "Alkali metal",
   "state": "Solid",
-  "fact": "Lithium is the lightest metal."
+  "fact": "Lithium is the lightest metal.",
+  "shells": [
+   2,
+   1
+  ],
+  "isotope": 7
  },
  {
   "n": 4,
@@ -42,7 +55,12 @@ const elements=[
   "mass": "9.0122",
   "category": "Alkaline earth metal",
   "state": "Solid",
-  "fact": "Thin beryllium windows let X-rays pass through."
+  "fact": "Thin beryllium windows let X-rays pass through.",
+  "shells": [
+   2,
+   2
+  ],
+  "isotope": 9
  },
  {
   "n": 5,
@@ -53,7 +71,12 @@ const elements=[
   "mass": "10.81",
   "category": "Metalloid",
   "state": "Solid",
-  "fact": "Boron helps heat-resistant glass withstand sudden temperature changes."
+  "fact": "Boron helps heat-resistant glass withstand sudden temperature changes.",
+  "shells": [
+   2,
+   3
+  ],
+  "isotope": 11
  },
  {
   "n": 6,
@@ -64,7 +87,12 @@ const elements=[
   "mass": "12.011",
   "category": "Nonmetal",
   "state": "Solid",
-  "fact": "Diamond and graphite are both pure carbon arranged differently."
+  "fact": "Diamond and graphite are both pure carbon arranged differently.",
+  "shells": [
+   2,
+   4
+  ],
+  "isotope": 12
  },
  {
   "n": 7,
@@ -75,7 +103,12 @@ const elements=[
   "mass": "14.007",
   "category": "Nonmetal",
   "state": "Gas",
-  "fact": "Nitrogen makes up about 78% of dry air."
+  "fact": "Nitrogen makes up about 78% of dry air.",
+  "shells": [
+   2,
+   5
+  ],
+  "isotope": 14
  },
  {
   "n": 8,
@@ -86,7 +119,12 @@ const elements=[
   "mass": "15.999",
   "category": "Nonmetal",
   "state": "Gas",
-  "fact": "Oxygen gives many auroras their green glow."
+  "fact": "Oxygen gives many auroras their green glow.",
+  "shells": [
+   2,
+   6
+  ],
+  "isotope": 16
  },
  {
   "n": 9,
@@ -97,7 +135,12 @@ const elements=[
   "mass": "18.998",
   "category": "Halogen",
   "state": "Gas",
-  "fact": "Fluorine attracts bonding electrons more strongly than any other element."
+  "fact": "Fluorine attracts bonding electrons more strongly than any other element.",
+  "shells": [
+   2,
+   7
+  ],
+  "isotope": 19
  },
  {
   "n": 10,
@@ -108,7 +151,12 @@ const elements=[
   "mass": "20.180",
   "category": "Noble gas",
   "state": "Gas",
-  "fact": "Pure neon glows red-orange in a discharge tube."
+  "fact": "Pure neon glows red-orange in a discharge tube.",
+  "shells": [
+   2,
+   8
+  ],
+  "isotope": 20
  },
  {
   "n": 11,
@@ -119,7 +167,13 @@ const elements=[
   "mass": "22.990",
   "category": "Alkali metal",
   "state": "Solid",
-  "fact": "Sodium gives street lamps their distinctive yellow glow."
+  "fact": "Sodium gives street lamps their distinctive yellow glow.",
+  "shells": [
+   2,
+   8,
+   1
+  ],
+  "isotope": 23
  },
  {
   "n": 12,
@@ -130,7 +184,13 @@ const elements=[
   "mass": "24.305",
   "category": "Alkaline earth metal",
   "state": "Solid",
-  "fact": "Magnesium burns with a brilliant white light."
+  "fact": "Magnesium burns with a brilliant white light.",
+  "shells": [
+   2,
+   8,
+   2
+  ],
+  "isotope": 24
  },
  {
   "n": 13,
@@ -141,7 +201,13 @@ const elements=[
   "mass": "26.982",
   "category": "Post-transition metal",
   "state": "Solid",
-  "fact": "A thin oxide layer protects aluminium from further corrosion."
+  "fact": "A thin oxide layer protects aluminium from further corrosion.",
+  "shells": [
+   2,
+   8,
+   3
+  ],
+  "isotope": 27
  },
  {
   "n": 14,
@@ -152,7 +218,13 @@ const elements=[
   "mass": "28.085",
   "category": "Metalloid",
   "state": "Solid",
-  "fact": "Silicon is the main semiconductor in most solar cells."
+  "fact": "Silicon is the main semiconductor in most solar cells.",
+  "shells": [
+   2,
+   8,
+   4
+  ],
+  "isotope": 28
  },
  {
   "n": 15,
@@ -163,7 +235,13 @@ const elements=[
   "mass": "30.974",
   "category": "Nonmetal",
   "state": "Solid",
-  "fact": "Phosphorus links the sugar molecules along each strand of DNA."
+  "fact": "Phosphorus links the sugar molecules along each strand of DNA.",
+  "shells": [
+   2,
+   8,
+   5
+  ],
+  "isotope": 31
  },
  {
   "n": 16,
@@ -174,7 +252,13 @@ const elements=[
   "mass": "32.06",
   "category": "Nonmetal",
   "state": "Solid",
-  "fact": "Common yellow sulfur crystals contain rings of eight atoms."
+  "fact": "Common yellow sulfur crystals contain rings of eight atoms.",
+  "shells": [
+   2,
+   8,
+   6
+  ],
+  "isotope": 32
  },
  {
   "n": 17,
@@ -185,7 +269,13 @@ const elements=[
   "mass": "35.45",
   "category": "Halogen",
   "state": "Gas",
-  "fact": "Chlorine gives table salt its chloride ions."
+  "fact": "Chlorine gives table salt its chloride ions.",
+  "shells": [
+   2,
+   8,
+   7
+  ],
+  "isotope": 35
  },
  {
   "n": 18,
@@ -196,7 +286,13 @@ const elements=[
   "mass": "39.95",
   "category": "Noble gas",
   "state": "Gas",
-  "fact": "Argon shields hot metal from air during welding."
+  "fact": "Argon shields hot metal from air during welding.",
+  "shells": [
+   2,
+   8,
+   8
+  ],
+  "isotope": 40
  },
  {
   "n": 19,
@@ -207,7 +303,14 @@ const elements=[
   "mass": "39.098",
   "category": "Alkali metal",
   "state": "Solid",
-  "fact": "The symbol K comes from the Latin name kalium."
+  "fact": "The symbol K comes from the Latin name kalium.",
+  "shells": [
+   2,
+   8,
+   8,
+   1
+  ],
+  "isotope": 39
  },
  {
   "n": 20,
@@ -218,7 +321,14 @@ const elements=[
   "mass": "40.078",
   "category": "Alkaline earth metal",
   "state": "Solid",
-  "fact": "Calcium phosphate gives teeth much of their hardness."
+  "fact": "Calcium phosphate gives teeth much of their hardness.",
+  "shells": [
+   2,
+   8,
+   8,
+   2
+  ],
+  "isotope": 40
  },
  {
   "n": 21,
@@ -229,7 +339,14 @@ const elements=[
   "mass": "44.956",
   "category": "Transition metal",
   "state": "Solid",
-  "fact": "Scandium can strengthen lightweight aluminium bicycle frames."
+  "fact": "Scandium can strengthen lightweight aluminium bicycle frames.",
+  "shells": [
+   2,
+   8,
+   9,
+   2
+  ],
+  "isotope": 45
  },
  {
   "n": 22,
@@ -240,7 +357,14 @@ const elements=[
   "mass": "47.867",
   "category": "Transition metal",
   "state": "Solid",
-  "fact": "Titanium dioxide makes white paint opaque."
+  "fact": "Titanium dioxide makes white paint opaque.",
+  "shells": [
+   2,
+   8,
+   10,
+   2
+  ],
+  "isotope": 48
  },
  {
   "n": 23,
@@ -251,7 +375,14 @@ const elements=[
   "mass": "50.942",
   "category": "Transition metal",
   "state": "Solid",
-  "fact": "Vanadium compounds can change colour as their oxidation state changes."
+  "fact": "Vanadium compounds can change colour as their oxidation state changes.",
+  "shells": [
+   2,
+   8,
+   11,
+   2
+  ],
+  "isotope": 51
  },
  {
   "n": 24,
@@ -262,7 +393,14 @@ const elements=[
   "mass": "51.996",
   "category": "Transition metal",
   "state": "Solid",
-  "fact": "Chromium gives rubies their red colour."
+  "fact": "Chromium gives rubies their red colour.",
+  "shells": [
+   2,
+   8,
+   13,
+   1
+  ],
+  "isotope": 52
  },
  {
   "n": 25,
@@ -273,7 +411,14 @@ const elements=[
   "mass": "54.938",
   "category": "Transition metal",
   "state": "Solid",
-  "fact": "Manganese helps plants split water during photosynthesis."
+  "fact": "Manganese helps plants split water during photosynthesis.",
+  "shells": [
+   2,
+   8,
+   13,
+   2
+  ],
+  "isotope": 55
  },
  {
   "n": 26,
@@ -284,7 +429,14 @@ const elements=[
   "mass": "55.845",
   "category": "Transition metal",
   "state": "Solid",
-  "fact": "Iron in haemoglobin binds oxygen in red blood cells."
+  "fact": "Iron in haemoglobin binds oxygen in red blood cells.",
+  "shells": [
+   2,
+   8,
+   14,
+   2
+  ],
+  "isotope": 56
  },
  {
   "n": 27,
@@ -295,7 +447,14 @@ const elements=[
   "mass": "58.933",
   "category": "Transition metal",
   "state": "Solid",
-  "fact": "Cobalt sits at the centre of vitamin B12."
+  "fact": "Cobalt sits at the centre of vitamin B12.",
+  "shells": [
+   2,
+   8,
+   15,
+   2
+  ],
+  "isotope": 59
  },
  {
   "n": 28,
@@ -306,7 +465,14 @@ const elements=[
   "mass": "58.693",
   "category": "Transition metal",
   "state": "Solid",
-  "fact": "Much of Earth’s core is an alloy of iron and nickel."
+  "fact": "Much of Earth’s core is an alloy of iron and nickel.",
+  "shells": [
+   2,
+   8,
+   16,
+   2
+  ],
+  "isotope": 58
  },
  {
   "n": 29,
@@ -317,7 +483,14 @@ const elements=[
   "mass": "63.546",
   "category": "Transition metal",
   "state": "Solid",
-  "fact": "Copper gives the Statue of Liberty its green patina as it weathers."
+  "fact": "Copper gives the Statue of Liberty its green patina as it weathers.",
+  "shells": [
+   2,
+   8,
+   18,
+   1
+  ],
+  "isotope": 63
  },
  {
   "n": 30,
@@ -328,7 +501,14 @@ const elements=[
   "mass": "65.38",
   "category": "Transition metal",
   "state": "Solid",
-  "fact": "Zinc coatings protect steel even when scratched."
+  "fact": "Zinc coatings protect steel even when scratched.",
+  "shells": [
+   2,
+   8,
+   18,
+   2
+  ],
+  "isotope": 64
  },
  {
   "n": 31,
@@ -339,7 +519,14 @@ const elements=[
   "mass": "69.723",
   "category": "Post-transition metal",
   "state": "Solid",
-  "fact": "Gallium melts just below 30 °C."
+  "fact": "Gallium melts just below 30 °C.",
+  "shells": [
+   2,
+   8,
+   18,
+   3
+  ],
+  "isotope": 69
  },
  {
   "n": 32,
@@ -350,7 +537,14 @@ const elements=[
   "mass": "72.630",
   "category": "Metalloid",
   "state": "Solid",
-  "fact": "Germanium was used in the first working transistor."
+  "fact": "Germanium was used in the first working transistor.",
+  "shells": [
+   2,
+   8,
+   18,
+   4
+  ],
+  "isotope": 74
  },
  {
   "n": 33,
@@ -361,7 +555,14 @@ const elements=[
   "mass": "74.922",
   "category": "Metalloid",
   "state": "Solid",
-  "fact": "Gallium arsenide can turn electricity into infrared light."
+  "fact": "Gallium arsenide can turn electricity into infrared light.",
+  "shells": [
+   2,
+   8,
+   18,
+   5
+  ],
+  "isotope": 75
  },
  {
   "n": 34,
@@ -372,7 +573,14 @@ const elements=[
   "mass": "78.971",
   "category": "Nonmetal",
   "state": "Solid",
-  "fact": "Selenium conducts electricity better in bright light."
+  "fact": "Selenium conducts electricity better in bright light.",
+  "shells": [
+   2,
+   8,
+   18,
+   6
+  ],
+  "isotope": 80
  },
  {
   "n": 35,
@@ -383,7 +591,14 @@ const elements=[
   "mass": "79.904",
   "category": "Halogen",
   "state": "Liquid",
-  "fact": "Bromine is the only nonmetal that is liquid at 20 °C."
+  "fact": "Bromine is the only nonmetal that is liquid at 20 °C.",
+  "shells": [
+   2,
+   8,
+   18,
+   7
+  ],
+  "isotope": 79
  },
  {
   "n": 36,
@@ -394,7 +609,14 @@ const elements=[
   "mass": "83.798",
   "category": "Noble gas",
   "state": "Gas",
-  "fact": "Krypton-86 once defined the length of a metre."
+  "fact": "Krypton-86 once defined the length of a metre.",
+  "shells": [
+   2,
+   8,
+   18,
+   8
+  ],
+  "isotope": 84
  },
  {
   "n": 37,
@@ -405,7 +627,15 @@ const elements=[
   "mass": "85.468",
   "category": "Alkali metal",
   "state": "Solid",
-  "fact": "Rubidium vapour helps keep time in some atomic clocks."
+  "fact": "Rubidium vapour helps keep time in some atomic clocks.",
+  "shells": [
+   2,
+   8,
+   18,
+   8,
+   1
+  ],
+  "isotope": 85
  },
  {
   "n": 38,
@@ -416,7 +646,15 @@ const elements=[
   "mass": "87.62",
   "category": "Alkaline earth metal",
   "state": "Solid",
-  "fact": "Strontium salts give fireworks a vivid red colour."
+  "fact": "Strontium salts give fireworks a vivid red colour.",
+  "shells": [
+   2,
+   8,
+   18,
+   8,
+   2
+  ],
+  "isotope": 88
  },
  {
   "n": 39,
@@ -427,7 +665,15 @@ const elements=[
   "mass": "88.906",
   "category": "Transition metal",
   "state": "Solid",
-  "fact": "Yttrium helps stabilise the ceramic used in some dental crowns."
+  "fact": "Yttrium helps stabilise the ceramic used in some dental crowns.",
+  "shells": [
+   2,
+   8,
+   18,
+   9,
+   2
+  ],
+  "isotope": 89
  },
  {
   "n": 40,
@@ -438,7 +684,15 @@ const elements=[
   "mass": "91.222",
   "category": "Transition metal",
   "state": "Solid",
-  "fact": "Cubic zirconia is a crystalline form of zirconium dioxide."
+  "fact": "Cubic zirconia is a crystalline form of zirconium dioxide.",
+  "shells": [
+   2,
+   8,
+   18,
+   10,
+   2
+  ],
+  "isotope": 90
  },
  {
   "n": 41,
@@ -449,7 +703,15 @@ const elements=[
   "mass": "92.906",
   "category": "Transition metal",
   "state": "Solid",
-  "fact": "Niobium alloys make superconducting magnets for MRI scanners."
+  "fact": "Niobium alloys make superconducting magnets for MRI scanners.",
+  "shells": [
+   2,
+   8,
+   18,
+   12,
+   1
+  ],
+  "isotope": 93
  },
  {
   "n": 42,
@@ -460,7 +722,15 @@ const elements=[
   "mass": "95.95",
   "category": "Transition metal",
   "state": "Solid",
-  "fact": "Some bacteria use molybdenum to convert nitrogen gas into ammonia."
+  "fact": "Some bacteria use molybdenum to convert nitrogen gas into ammonia.",
+  "shells": [
+   2,
+   8,
+   18,
+   13,
+   1
+  ],
+  "isotope": 98
  },
  {
   "n": 43,
@@ -471,7 +741,14 @@ const elements=[
   "isotope": 97,
   "category": "Transition metal",
   "state": "Solid",
-  "fact": "Technetium was the first element discovered through artificial production."
+  "fact": "Technetium was the first element discovered through artificial production.",
+  "shells": [
+   2,
+   8,
+   18,
+   13,
+   2
+  ]
  },
  {
   "n": 44,
@@ -482,7 +759,15 @@ const elements=[
   "mass": "101.07",
   "category": "Transition metal",
   "state": "Solid",
-  "fact": "Ruthenium compounds can capture light in dye-sensitised solar cells."
+  "fact": "Ruthenium compounds can capture light in dye-sensitised solar cells.",
+  "shells": [
+   2,
+   8,
+   18,
+   15,
+   1
+  ],
+  "isotope": 102
  },
  {
   "n": 45,
@@ -493,7 +778,15 @@ const elements=[
   "mass": "102.91",
   "category": "Transition metal",
   "state": "Solid",
-  "fact": "Rhodium helps catalytic converters remove nitrogen oxides."
+  "fact": "Rhodium helps catalytic converters remove nitrogen oxides.",
+  "shells": [
+   2,
+   8,
+   18,
+   16,
+   1
+  ],
+  "isotope": 103
  },
  {
   "n": 46,
@@ -504,7 +797,14 @@ const elements=[
   "mass": "106.42",
   "category": "Transition metal",
   "state": "Solid",
-  "fact": "Palladium can absorb hundreds of times its volume in hydrogen."
+  "fact": "Palladium can absorb hundreds of times its volume in hydrogen.",
+  "shells": [
+   2,
+   8,
+   18,
+   18
+  ],
+  "isotope": 106
  },
  {
   "n": 47,
@@ -515,7 +815,15 @@ const elements=[
   "mass": "107.87",
   "category": "Transition metal",
   "state": "Solid",
-  "fact": "Silver conducts electricity better than any other pure metal."
+  "fact": "Silver conducts electricity better than any other pure metal.",
+  "shells": [
+   2,
+   8,
+   18,
+   18,
+   1
+  ],
+  "isotope": 107
  },
  {
   "n": 48,
@@ -526,7 +834,15 @@ const elements=[
   "mass": "112.41",
   "category": "Transition metal",
   "state": "Solid",
-  "fact": "Cadmium sulfide is a bright yellow pigment."
+  "fact": "Cadmium sulfide is a bright yellow pigment.",
+  "shells": [
+   2,
+   8,
+   18,
+   18,
+   2
+  ],
+  "isotope": 114
  },
  {
   "n": 49,
@@ -537,7 +853,15 @@ const elements=[
   "mass": "114.82",
   "category": "Post-transition metal",
   "state": "Solid",
-  "fact": "Indium tin oxide lets touchscreens conduct electricity while staying transparent."
+  "fact": "Indium tin oxide lets touchscreens conduct electricity while staying transparent.",
+  "shells": [
+   2,
+   8,
+   18,
+   18,
+   3
+  ],
+  "isotope": 113
  },
  {
   "n": 50,
@@ -548,7 +872,15 @@ const elements=[
   "mass": "118.71",
   "category": "Post-transition metal",
   "state": "Solid",
-  "fact": "Tin can change into a brittle grey form in the cold."
+  "fact": "Tin can change into a brittle grey form in the cold.",
+  "shells": [
+   2,
+   8,
+   18,
+   18,
+   4
+  ],
+  "isotope": 120
  },
  {
   "n": 51,
@@ -559,7 +891,15 @@ const elements=[
   "mass": "121.76",
   "category": "Metalloid",
   "state": "Solid",
-  "fact": "The symbol Sb comes from stibium, an ancient name for antimony sulfide."
+  "fact": "The symbol Sb comes from stibium, an ancient name for antimony sulfide.",
+  "shells": [
+   2,
+   8,
+   18,
+   18,
+   5
+  ],
+  "isotope": 121
  },
  {
   "n": 52,
@@ -570,7 +910,15 @@ const elements=[
   "mass": "127.60",
   "category": "Metalloid",
   "state": "Solid",
-  "fact": "Tellurium compounds can turn waste heat into electricity."
+  "fact": "Tellurium compounds can turn waste heat into electricity.",
+  "shells": [
+   2,
+   8,
+   18,
+   18,
+   6
+  ],
+  "isotope": 126
  },
  {
   "n": 53,
@@ -581,7 +929,15 @@ const elements=[
   "mass": "126.90",
   "category": "Halogen",
   "state": "Solid",
-  "fact": "Iodine crystals give off a violet vapour."
+  "fact": "Iodine crystals give off a violet vapour.",
+  "shells": [
+   2,
+   8,
+   18,
+   18,
+   7
+  ],
+  "isotope": 127
  },
  {
   "n": 54,
@@ -592,7 +948,15 @@ const elements=[
   "mass": "131.29",
   "category": "Noble gas",
   "state": "Gas",
-  "fact": "Xenon powers ion thrusters on spacecraft."
+  "fact": "Xenon powers ion thrusters on spacecraft.",
+  "shells": [
+   2,
+   8,
+   18,
+   18,
+   8
+  ],
+  "isotope": 132
  },
  {
   "n": 55,
@@ -603,7 +967,16 @@ const elements=[
   "mass": "132.91",
   "category": "Alkali metal",
   "state": "Solid",
-  "fact": "The second is defined by a transition in caesium-133."
+  "fact": "The second is defined by a transition in caesium-133.",
+  "shells": [
+   2,
+   8,
+   18,
+   18,
+   8,
+   1
+  ],
+  "isotope": 133
  },
  {
   "n": 56,
@@ -614,7 +987,16 @@ const elements=[
   "mass": "137.33",
   "category": "Alkaline earth metal",
   "state": "Solid",
-  "fact": "Barium sulfate makes the digestive tract visible on X-rays."
+  "fact": "Barium sulfate makes the digestive tract visible on X-rays.",
+  "shells": [
+   2,
+   8,
+   18,
+   18,
+   8,
+   2
+  ],
+  "isotope": 138
  },
  {
   "n": 57,
@@ -625,7 +1007,16 @@ const elements=[
   "mass": "138.91",
   "category": "Lanthanide",
   "state": "Solid",
-  "fact": "Lanthanum oxide helps camera lenses bend light."
+  "fact": "Lanthanum oxide helps camera lenses bend light.",
+  "shells": [
+   2,
+   8,
+   18,
+   18,
+   9,
+   2
+  ],
+  "isotope": 139
  },
  {
   "n": 58,
@@ -636,7 +1027,16 @@ const elements=[
   "mass": "140.12",
   "category": "Lanthanide",
   "state": "Solid",
-  "fact": "Cerium oxide polishes glass."
+  "fact": "Cerium oxide polishes glass.",
+  "shells": [
+   2,
+   8,
+   18,
+   19,
+   9,
+   2
+  ],
+  "isotope": 140
  },
  {
   "n": 59,
@@ -647,7 +1047,16 @@ const elements=[
   "mass": "140.91",
   "category": "Lanthanide",
   "state": "Solid",
-  "fact": "Praseodymium gives some glass a yellow-green tint."
+  "fact": "Praseodymium gives some glass a yellow-green tint.",
+  "shells": [
+   2,
+   8,
+   18,
+   21,
+   8,
+   2
+  ],
+  "isotope": 141
  },
  {
   "n": 60,
@@ -658,7 +1067,16 @@ const elements=[
   "mass": "144.24",
   "category": "Lanthanide",
   "state": "Solid",
-  "fact": "Neodymium magnets help tiny earbuds produce sound."
+  "fact": "Neodymium magnets help tiny earbuds produce sound.",
+  "shells": [
+   2,
+   8,
+   18,
+   22,
+   8,
+   2
+  ],
+  "isotope": 142
  },
  {
   "n": 61,
@@ -669,7 +1087,15 @@ const elements=[
   "isotope": 145,
   "category": "Lanthanide",
   "state": "Solid",
-  "fact": "Every isotope of promethium is radioactive."
+  "fact": "Every isotope of promethium is radioactive.",
+  "shells": [
+   2,
+   8,
+   18,
+   23,
+   8,
+   2
+  ]
  },
  {
   "n": 62,
@@ -680,7 +1106,16 @@ const elements=[
   "mass": "150.36",
   "category": "Lanthanide",
   "state": "Solid",
-  "fact": "Samarium-cobalt magnets retain their strength at high temperatures."
+  "fact": "Samarium-cobalt magnets retain their strength at high temperatures.",
+  "shells": [
+   2,
+   8,
+   18,
+   24,
+   8,
+   2
+  ],
+  "isotope": 152
  },
  {
   "n": 63,
@@ -691,7 +1126,16 @@ const elements=[
   "mass": "151.96",
   "category": "Lanthanide",
   "state": "Solid",
-  "fact": "Europium compounds make the red pixels glow in older colour TVs."
+  "fact": "Europium compounds make the red pixels glow in older colour TVs.",
+  "shells": [
+   2,
+   8,
+   18,
+   25,
+   8,
+   2
+  ],
+  "isotope": 153
  },
  {
   "n": 64,
@@ -702,7 +1146,16 @@ const elements=[
   "mass": "157.25",
   "category": "Lanthanide",
   "state": "Solid",
-  "fact": "Gadolinium compounds enhance contrast in MRI scans."
+  "fact": "Gadolinium compounds enhance contrast in MRI scans.",
+  "shells": [
+   2,
+   8,
+   18,
+   25,
+   9,
+   2
+  ],
+  "isotope": 158
  },
  {
   "n": 65,
@@ -713,7 +1166,16 @@ const elements=[
   "mass": "158.93",
   "category": "Lanthanide",
   "state": "Solid",
-  "fact": "Terbium compounds produce green light in fluorescent lamps."
+  "fact": "Terbium compounds produce green light in fluorescent lamps.",
+  "shells": [
+   2,
+   8,
+   18,
+   27,
+   8,
+   2
+  ],
+  "isotope": 159
  },
  {
   "n": 66,
@@ -724,7 +1186,16 @@ const elements=[
   "mass": "162.50",
   "category": "Lanthanide",
   "state": "Solid",
-  "fact": "Dysprosium helps permanent magnets resist heat."
+  "fact": "Dysprosium helps permanent magnets resist heat.",
+  "shells": [
+   2,
+   8,
+   18,
+   28,
+   8,
+   2
+  ],
+  "isotope": 164
  },
  {
   "n": 67,
@@ -735,7 +1206,16 @@ const elements=[
   "mass": "164.93",
   "category": "Lanthanide",
   "state": "Solid",
-  "fact": "Holmium lasers can break up kidney stones."
+  "fact": "Holmium lasers can break up kidney stones.",
+  "shells": [
+   2,
+   8,
+   18,
+   29,
+   8,
+   2
+  ],
+  "isotope": 165
  },
  {
   "n": 68,
@@ -746,7 +1226,16 @@ const elements=[
   "mass": "167.26",
   "category": "Lanthanide",
   "state": "Solid",
-  "fact": "Erbium amplifies light signals in undersea fibre-optic cables."
+  "fact": "Erbium amplifies light signals in undersea fibre-optic cables.",
+  "shells": [
+   2,
+   8,
+   18,
+   30,
+   8,
+   2
+  ],
+  "isotope": 166
  },
  {
   "n": 69,
@@ -757,7 +1246,16 @@ const elements=[
   "mass": "168.93",
   "category": "Lanthanide",
   "state": "Solid",
-  "fact": "Thulium is named after Thule, an ancient name for the far north."
+  "fact": "Thulium is named after Thule, an ancient name for the far north.",
+  "shells": [
+   2,
+   8,
+   18,
+   31,
+   8,
+   2
+  ],
+  "isotope": 169
  },
  {
   "n": 70,
@@ -768,7 +1266,16 @@ const elements=[
   "mass": "173.05",
   "category": "Lanthanide",
   "state": "Solid",
-  "fact": "Ytterbium atoms serve as timekeepers in optical clocks."
+  "fact": "Ytterbium atoms serve as timekeepers in optical clocks.",
+  "shells": [
+   2,
+   8,
+   18,
+   32,
+   8,
+   2
+  ],
+  "isotope": 174
  },
  {
   "n": 71,
@@ -779,7 +1286,16 @@ const elements=[
   "mass": "174.97",
   "category": "Lanthanide",
   "state": "Solid",
-  "fact": "Lutetium crystals help PET scanners detect gamma rays."
+  "fact": "Lutetium crystals help PET scanners detect gamma rays.",
+  "shells": [
+   2,
+   8,
+   18,
+   32,
+   9,
+   2
+  ],
+  "isotope": 175
  },
  {
   "n": 72,
@@ -790,7 +1306,16 @@ const elements=[
   "mass": "178.49",
   "category": "Transition metal",
   "state": "Solid",
-  "fact": "Hafnium oxide insulates tiny transistors in computer chips."
+  "fact": "Hafnium oxide insulates tiny transistors in computer chips.",
+  "shells": [
+   2,
+   8,
+   18,
+   32,
+   10,
+   2
+  ],
+  "isotope": 180
  },
  {
   "n": 73,
@@ -801,7 +1326,16 @@ const elements=[
   "mass": "180.95",
   "category": "Transition metal",
   "state": "Solid",
-  "fact": "Tantalum stores charge in compact capacitors."
+  "fact": "Tantalum stores charge in compact capacitors.",
+  "shells": [
+   2,
+   8,
+   18,
+   32,
+   11,
+   2
+  ],
+  "isotope": 181
  },
  {
   "n": 74,
@@ -812,7 +1346,16 @@ const elements=[
   "mass": "183.84",
   "category": "Transition metal",
   "state": "Solid",
-  "fact": "Tungsten has the highest melting point of any pure metal."
+  "fact": "Tungsten has the highest melting point of any pure metal.",
+  "shells": [
+   2,
+   8,
+   18,
+   32,
+   12,
+   2
+  ],
+  "isotope": 184
  },
  {
   "n": 75,
@@ -823,7 +1366,16 @@ const elements=[
   "mass": "186.21",
   "category": "Transition metal",
   "state": "Solid",
-  "fact": "Rhenium helps jet turbine blades retain strength at high temperatures."
+  "fact": "Rhenium helps jet turbine blades retain strength at high temperatures.",
+  "shells": [
+   2,
+   8,
+   18,
+   32,
+   13,
+   2
+  ],
+  "isotope": 185
  },
  {
   "n": 76,
@@ -834,7 +1386,16 @@ const elements=[
   "mass": "190.23",
   "category": "Transition metal",
   "state": "Solid",
-  "fact": "Osmium is one of the densest naturally occurring elements."
+  "fact": "Osmium is one of the densest naturally occurring elements.",
+  "shells": [
+   2,
+   8,
+   18,
+   32,
+   14,
+   2
+  ],
+  "isotope": 192
  },
  {
   "n": 77,
@@ -845,7 +1406,16 @@ const elements=[
   "mass": "192.22",
   "category": "Transition metal",
   "state": "Solid",
-  "fact": "A layer rich in iridium helped link the dinosaur extinction to an asteroid impact."
+  "fact": "A layer rich in iridium helped link the dinosaur extinction to an asteroid impact.",
+  "shells": [
+   2,
+   8,
+   18,
+   32,
+   15,
+   2
+  ],
+  "isotope": 193
  },
  {
   "n": 78,
@@ -856,7 +1426,16 @@ const elements=[
   "mass": "195.08",
   "category": "Transition metal",
   "state": "Solid",
-  "fact": "Platinum speeds up reactions in hydrogen fuel cells."
+  "fact": "Platinum speeds up reactions in hydrogen fuel cells.",
+  "shells": [
+   2,
+   8,
+   18,
+   32,
+   17,
+   1
+  ],
+  "isotope": 195
  },
  {
   "n": 79,
@@ -867,7 +1446,16 @@ const elements=[
   "mass": "196.97",
   "category": "Transition metal",
   "state": "Solid",
-  "fact": "Gold can be beaten into leaf thin enough to transmit light."
+  "fact": "Gold can be beaten into leaf thin enough to transmit light.",
+  "shells": [
+   2,
+   8,
+   18,
+   32,
+   18,
+   1
+  ],
+  "isotope": 197
  },
  {
   "n": 80,
@@ -878,7 +1466,16 @@ const elements=[
   "mass": "200.59",
   "category": "Transition metal",
   "state": "Liquid",
-  "fact": "Mercury is the only metal that is liquid at 20 °C."
+  "fact": "Mercury is the only metal that is liquid at 20 °C.",
+  "shells": [
+   2,
+   8,
+   18,
+   32,
+   18,
+   2
+  ],
+  "isotope": 202
  },
  {
   "n": 81,
@@ -889,7 +1486,16 @@ const elements=[
   "mass": "204.38",
   "category": "Post-transition metal",
   "state": "Solid",
-  "fact": "The name thallium comes from a bright green line in its spectrum."
+  "fact": "The name thallium comes from a bright green line in its spectrum.",
+  "shells": [
+   2,
+   8,
+   18,
+   32,
+   18,
+   3
+  ],
+  "isotope": 205
  },
  {
   "n": 82,
@@ -900,7 +1506,16 @@ const elements=[
   "mass": "207.2",
   "category": "Post-transition metal",
   "state": "Solid",
-  "fact": "Lead’s density makes it useful for shielding against X-rays."
+  "fact": "Lead’s density makes it useful for shielding against X-rays.",
+  "shells": [
+   2,
+   8,
+   18,
+   32,
+   18,
+   4
+  ],
+  "isotope": 208
  },
  {
   "n": 83,
@@ -911,7 +1526,16 @@ const elements=[
   "mass": "208.98",
   "category": "Post-transition metal",
   "state": "Solid",
-  "fact": "Bismuth crystals can grow in rainbow-coloured stair steps."
+  "fact": "Bismuth crystals can grow in rainbow-coloured stair steps.",
+  "shells": [
+   2,
+   8,
+   18,
+   32,
+   18,
+   5
+  ],
+  "isotope": 209
  },
  {
   "n": 84,
@@ -922,7 +1546,15 @@ const elements=[
   "isotope": 209,
   "category": "Post-transition metal",
   "state": "Solid",
-  "fact": "Marie Curie named polonium after her native Poland."
+  "fact": "Marie Curie named polonium after her native Poland.",
+  "shells": [
+   2,
+   8,
+   18,
+   32,
+   18,
+   6
+  ]
  },
  {
   "n": 85,
@@ -933,7 +1565,15 @@ const elements=[
   "isotope": 210,
   "category": "Halogen",
   "state": "Unknown",
-  "fact": "Its name comes from the Greek word for unstable."
+  "fact": "Its name comes from the Greek word for unstable.",
+  "shells": [
+   2,
+   8,
+   18,
+   32,
+   18,
+   7
+  ]
  },
  {
   "n": 86,
@@ -944,7 +1584,15 @@ const elements=[
   "isotope": 222,
   "category": "Noble gas",
   "state": "Gas",
-  "fact": "Radon forms naturally as radium decays in rocks and soil."
+  "fact": "Radon forms naturally as radium decays in rocks and soil.",
+  "shells": [
+   2,
+   8,
+   18,
+   32,
+   18,
+   8
+  ]
  },
  {
   "n": 87,
@@ -955,7 +1603,16 @@ const elements=[
   "isotope": 223,
   "category": "Alkali metal",
   "state": "Unknown",
-  "fact": "Marguerite Perey discovered francium in 1939 while studying actinium."
+  "fact": "Marguerite Perey discovered francium in 1939 while studying actinium.",
+  "shells": [
+   2,
+   8,
+   18,
+   32,
+   18,
+   8,
+   1
+  ]
  },
  {
   "n": 88,
@@ -966,7 +1623,16 @@ const elements=[
   "isotope": 226,
   "category": "Alkaline earth metal",
   "state": "Solid",
-  "fact": "Radium takes its name from the Latin word for ray."
+  "fact": "Radium takes its name from the Latin word for ray.",
+  "shells": [
+   2,
+   8,
+   18,
+   32,
+   18,
+   8,
+   2
+  ]
  },
  {
   "n": 89,
@@ -977,7 +1643,16 @@ const elements=[
   "isotope": 227,
   "category": "Actinide",
   "state": "Solid",
-  "fact": "Actinium gave the actinide series its name."
+  "fact": "Actinium gave the actinide series its name.",
+  "shells": [
+   2,
+   8,
+   18,
+   32,
+   18,
+   9,
+   2
+  ]
  },
  {
   "n": 90,
@@ -988,7 +1663,17 @@ const elements=[
   "mass": "232.04",
   "category": "Actinide",
   "state": "Solid",
-  "fact": "Thorium is named after Thor, the Norse god of thunder."
+  "fact": "Thorium is named after Thor, the Norse god of thunder.",
+  "shells": [
+   2,
+   8,
+   18,
+   32,
+   18,
+   10,
+   2
+  ],
+  "isotope": 232
  },
  {
   "n": 91,
@@ -999,7 +1684,17 @@ const elements=[
   "mass": "231.04",
   "category": "Actinide",
   "state": "Solid",
-  "fact": "Its name reflects the decay of protactinium-231 into actinium."
+  "fact": "Its name reflects the decay of protactinium-231 into actinium.",
+  "shells": [
+   2,
+   8,
+   18,
+   32,
+   20,
+   9,
+   2
+  ],
+  "isotope": 231
  },
  {
   "n": 92,
@@ -1010,7 +1705,17 @@ const elements=[
   "mass": "238.03",
   "category": "Actinide",
   "state": "Solid",
-  "fact": "Uranium was named after the planet Uranus."
+  "fact": "Uranium was named after the planet Uranus.",
+  "shells": [
+   2,
+   8,
+   18,
+   32,
+   21,
+   9,
+   2
+  ],
+  "isotope": 238
  },
  {
   "n": 93,
@@ -1021,7 +1726,16 @@ const elements=[
   "isotope": 237,
   "category": "Actinide",
   "state": "Solid",
-  "fact": "Neptunium follows uranium just as Neptune follows Uranus."
+  "fact": "Neptunium follows uranium just as Neptune follows Uranus.",
+  "shells": [
+   2,
+   8,
+   18,
+   32,
+   22,
+   9,
+   2
+  ]
  },
  {
   "n": 94,
@@ -1032,7 +1746,16 @@ const elements=[
   "isotope": 244,
   "category": "Actinide",
   "state": "Solid",
-  "fact": "Plutonium-238 provides heat for power systems on Mars rovers."
+  "fact": "Plutonium-238 provides heat for power systems on Mars rovers.",
+  "shells": [
+   2,
+   8,
+   18,
+   32,
+   24,
+   8,
+   2
+  ]
  },
  {
   "n": 95,
@@ -1043,7 +1766,16 @@ const elements=[
   "isotope": 243,
   "category": "Actinide",
   "state": "Solid",
-  "fact": "Some smoke detectors contain americium-241."
+  "fact": "Some smoke detectors contain americium-241.",
+  "shells": [
+   2,
+   8,
+   18,
+   32,
+   25,
+   8,
+   2
+  ]
  },
  {
   "n": 96,
@@ -1054,7 +1786,16 @@ const elements=[
   "isotope": 247,
   "category": "Actinide",
   "state": "Solid",
-  "fact": "Curium honours both Marie and Pierre Curie."
+  "fact": "Curium honours both Marie and Pierre Curie.",
+  "shells": [
+   2,
+   8,
+   18,
+   32,
+   25,
+   9,
+   2
+  ]
  },
  {
   "n": 97,
@@ -1065,7 +1806,16 @@ const elements=[
   "isotope": 247,
   "category": "Actinide",
   "state": "Solid",
-  "fact": "Berkelium is named after Berkeley, California."
+  "fact": "Berkelium is named after Berkeley, California.",
+  "shells": [
+   2,
+   8,
+   18,
+   32,
+   27,
+   8,
+   2
+  ]
  },
  {
   "n": 98,
@@ -1076,7 +1826,16 @@ const elements=[
   "isotope": 251,
   "category": "Actinide",
   "state": "Solid",
-  "fact": "Californium takes its name from the state and university where it was discovered."
+  "fact": "Californium takes its name from the state and university where it was discovered.",
+  "shells": [
+   2,
+   8,
+   18,
+   32,
+   28,
+   8,
+   2
+  ]
  },
  {
   "n": 99,
@@ -1087,7 +1846,16 @@ const elements=[
   "isotope": 252,
   "category": "Actinide",
   "state": "Solid",
-  "fact": "Einsteinium honours Albert Einstein."
+  "fact": "Einsteinium honours Albert Einstein.",
+  "shells": [
+   2,
+   8,
+   18,
+   32,
+   29,
+   8,
+   2
+  ]
  },
  {
   "n": 100,
@@ -1098,7 +1866,16 @@ const elements=[
   "isotope": 257,
   "category": "Actinide",
   "state": "Unknown",
-  "fact": "Fermium is named after physicist Enrico Fermi."
+  "fact": "Fermium is named after physicist Enrico Fermi.",
+  "shells": [
+   2,
+   8,
+   18,
+   32,
+   30,
+   8,
+   2
+  ]
  },
  {
   "n": 101,
@@ -1109,7 +1886,16 @@ const elements=[
   "isotope": 258,
   "category": "Actinide",
   "state": "Unknown",
-  "fact": "Mendelevium honours Dmitri Mendeleev, who developed the periodic table."
+  "fact": "Mendelevium honours Dmitri Mendeleev, who developed the periodic table.",
+  "shells": [
+   2,
+   8,
+   18,
+   32,
+   31,
+   8,
+   2
+  ]
  },
  {
   "n": 102,
@@ -1120,7 +1906,16 @@ const elements=[
   "isotope": 259,
   "category": "Actinide",
   "state": "Unknown",
-  "fact": "Nobelium is named after Alfred Nobel."
+  "fact": "Nobelium is named after Alfred Nobel.",
+  "shells": [
+   2,
+   8,
+   18,
+   32,
+   32,
+   8,
+   2
+  ]
  },
  {
   "n": 103,
@@ -1131,7 +1926,16 @@ const elements=[
   "isotope": 266,
   "category": "Actinide",
   "state": "Unknown",
-  "fact": "Lawrencium honours Ernest Lawrence, inventor of the cyclotron."
+  "fact": "Lawrencium honours Ernest Lawrence, inventor of the cyclotron.",
+  "shells": [
+   2,
+   8,
+   18,
+   32,
+   32,
+   8,
+   3
+  ]
  },
  {
   "n": 104,
@@ -1142,7 +1946,16 @@ const elements=[
   "isotope": 267,
   "category": "Transition metal",
   "state": "Unknown",
-  "fact": "Rutherfordium is the first element after the actinides."
+  "fact": "Rutherfordium is the first element after the actinides.",
+  "shells": [
+   2,
+   8,
+   18,
+   32,
+   32,
+   10,
+   2
+  ]
  },
  {
   "n": 105,
@@ -1153,7 +1966,16 @@ const elements=[
   "isotope": 268,
   "category": "Transition metal",
   "state": "Unknown",
-  "fact": "Dubnium takes its name from the Russian city of Dubna."
+  "fact": "Dubnium takes its name from the Russian city of Dubna.",
+  "shells": [
+   2,
+   8,
+   18,
+   32,
+   32,
+   11,
+   2
+  ]
  },
  {
   "n": 106,
@@ -1164,7 +1986,16 @@ const elements=[
   "isotope": 269,
   "category": "Transition metal",
   "state": "Unknown",
-  "fact": "Seaborgium was named while Glenn Seaborg was still alive."
+  "fact": "Seaborgium was named while Glenn Seaborg was still alive.",
+  "shells": [
+   2,
+   8,
+   18,
+   32,
+   32,
+   12,
+   2
+  ]
  },
  {
   "n": 107,
@@ -1175,7 +2006,16 @@ const elements=[
   "isotope": 270,
   "category": "Transition metal",
   "state": "Unknown",
-  "fact": "Bohrium honours Niels Bohr, who proposed an early atomic model."
+  "fact": "Bohrium honours Niels Bohr, who proposed an early atomic model.",
+  "shells": [
+   2,
+   8,
+   18,
+   32,
+   32,
+   13,
+   2
+  ]
  },
  {
   "n": 108,
@@ -1186,7 +2026,16 @@ const elements=[
   "isotope": 269,
   "category": "Transition metal",
   "state": "Unknown",
-  "fact": "Hassium takes its name from Hesse, a German state."
+  "fact": "Hassium takes its name from Hesse, a German state.",
+  "shells": [
+   2,
+   8,
+   18,
+   32,
+   32,
+   14,
+   2
+  ]
  },
  {
   "n": 109,
@@ -1197,7 +2046,16 @@ const elements=[
   "isotope": 278,
   "category": "Transition metal",
   "state": "Unknown",
-  "fact": "Meitnerium honours physicist Lise Meitner."
+  "fact": "Meitnerium honours physicist Lise Meitner.",
+  "shells": [
+   2,
+   8,
+   18,
+   32,
+   32,
+   15,
+   2
+  ]
  },
  {
   "n": 110,
@@ -1208,7 +2066,16 @@ const elements=[
   "isotope": 281,
   "category": "Transition metal",
   "state": "Unknown",
-  "fact": "Darmstadtium is named after Darmstadt, where it was discovered."
+  "fact": "Darmstadtium is named after Darmstadt, where it was discovered.",
+  "shells": [
+   2,
+   8,
+   18,
+   32,
+   32,
+   16,
+   2
+  ]
  },
  {
   "n": 111,
@@ -1219,7 +2086,16 @@ const elements=[
   "isotope": 282,
   "category": "Transition metal",
   "state": "Unknown",
-  "fact": "Roentgenium honours Wilhelm Röntgen, who discovered X-rays."
+  "fact": "Roentgenium honours Wilhelm Röntgen, who discovered X-rays.",
+  "shells": [
+   2,
+   8,
+   18,
+   32,
+   32,
+   17,
+   2
+  ]
  },
  {
   "n": 112,
@@ -1230,7 +2106,16 @@ const elements=[
   "isotope": 285,
   "category": "Transition metal",
   "state": "Unknown",
-  "fact": "Copernicium is named after astronomer Nicolaus Copernicus."
+  "fact": "Copernicium is named after astronomer Nicolaus Copernicus.",
+  "shells": [
+   2,
+   8,
+   18,
+   32,
+   32,
+   18,
+   2
+  ]
  },
  {
   "n": 113,
@@ -1241,7 +2126,16 @@ const elements=[
   "isotope": 286,
   "category": "Post-transition metal",
   "state": "Unknown",
-  "fact": "Nihonium was the first element named by a team in Asia."
+  "fact": "Nihonium was the first element named by a team in Asia.",
+  "shells": [
+   2,
+   8,
+   18,
+   32,
+   32,
+   18,
+   3
+  ]
  },
  {
   "n": 114,
@@ -1252,7 +2146,16 @@ const elements=[
   "isotope": 289,
   "category": "Post-transition metal",
   "state": "Unknown",
-  "fact": "Flerovium is named after the Flerov Laboratory in Dubna."
+  "fact": "Flerovium is named after the Flerov Laboratory in Dubna.",
+  "shells": [
+   2,
+   8,
+   18,
+   32,
+   32,
+   18,
+   4
+  ]
  },
  {
   "n": 115,
@@ -1263,7 +2166,16 @@ const elements=[
   "isotope": 290,
   "category": "Post-transition metal",
   "state": "Unknown",
-  "fact": "Moscovium takes its name from the Moscow region."
+  "fact": "Moscovium takes its name from the Moscow region.",
+  "shells": [
+   2,
+   8,
+   18,
+   32,
+   32,
+   18,
+   5
+  ]
  },
  {
   "n": 116,
@@ -1274,7 +2186,16 @@ const elements=[
   "isotope": 293,
   "category": "Post-transition metal",
   "state": "Unknown",
-  "fact": "Livermorium honours Lawrence Livermore National Laboratory."
+  "fact": "Livermorium honours Lawrence Livermore National Laboratory.",
+  "shells": [
+   2,
+   8,
+   18,
+   32,
+   32,
+   18,
+   6
+  ]
  },
  {
   "n": 117,
@@ -1285,7 +2206,16 @@ const elements=[
   "isotope": 294,
   "category": "Halogen",
   "state": "Unknown",
-  "fact": "Tennessine is named after the US state of Tennessee."
+  "fact": "Tennessine is named after the US state of Tennessee.",
+  "shells": [
+   2,
+   8,
+   18,
+   32,
+   32,
+   18,
+   7
+  ]
  },
  {
   "n": 118,
@@ -1296,6 +2226,15 @@ const elements=[
   "isotope": 294,
   "category": "Noble gas",
   "state": "Unknown",
-  "fact": "Oganesson completes the seventh row of the periodic table."
+  "fact": "Oganesson completes the seventh row of the periodic table.",
+  "shells": [
+   2,
+   8,
+   18,
+   32,
+   32,
+   18,
+   8
+  ]
  }
 ];
